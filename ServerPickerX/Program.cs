@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Media;
 using ServerPickerX.Constants;
 using ServerPickerX.Helpers;
 using ServerPickerX.Settings;
