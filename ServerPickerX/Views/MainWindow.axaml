@@ -37,7 +37,7 @@
                       Background="{StaticResource OledShellBrush}"
                       ColumnDefinitions="Auto,*,Auto"
                       PointerPressed="TitleBar_PointerPressed">
-                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="9" Margin="14,0,0,0" VerticalAlignment="Center">
+                    <StackPanel x:Name="TitleContent" Grid.Column="0" Orientation="Horizontal" Spacing="9" Margin="14,0,0,0" VerticalAlignment="Center">
                         <Image Source="/Assets/branding/logo.png"
                                Width="18"
                                Height="18"
@@ -87,7 +87,7 @@
                                  Foreground="#E5E5E5"
                                  IsVisible="{Binding IsBusyOperation}" />
 
-                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2" Margin="0,0,6,0" VerticalAlignment="Center">
+                    <StackPanel x:Name="WindowButtons" Grid.Column="2" Orientation="Horizontal" Spacing="2" Margin="0,0,6,0" VerticalAlignment="Center">
                         <Button Classes="oled-icon-btn" Width="32" Height="28" Padding="0" Click="MinimizeBtn_Click" ToolTip.Tip="Minimize">
                             <TextBlock Text="—" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Button>

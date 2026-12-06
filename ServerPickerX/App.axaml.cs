@@ -35,6 +35,12 @@ namespace ServerPickerX
             AvaloniaXamlLoader.Load(this);
         }
 
+        // macOS: Cmd+, from the app menu opens Settings (the app-level NativeMenu is ignored on Windows and Linux).
+        private void SettingsMenu_Click(object? sender, EventArgs e)
+        {
+            MainWindow.Instance?.OpenSettings();
+        }
+
         public override void OnFrameworkInitializationCompleted()
         {
             var serviceCollection = new ServiceCollection();

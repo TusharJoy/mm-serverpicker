@@ -3,6 +3,12 @@
              x:Class="ServerPickerX.App"
              xmlns:local="using:ServerPickerX"
              RequestedThemeVariant="Dark">
+    <NativeMenu.Menu>
+        <NativeMenu>
+            <NativeMenuItem Header="Settings…" Gesture="Cmd+OemComma" Click="SettingsMenu_Click" />
+        </NativeMenu>
+    </NativeMenu.Menu>
+
     <Application.DataTemplates>
         <local:ViewLocator/>
     </Application.DataTemplates>

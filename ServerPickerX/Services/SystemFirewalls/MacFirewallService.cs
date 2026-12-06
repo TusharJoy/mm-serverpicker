@@ -499,7 +499,24 @@ namespace ServerPickerX.Services.SystemFirewalls
                 }
                 else
                 {
-                    rulesFile = Path.Combine(Path.GetTempPath(), $"spplus_{Guid.NewGuid():N}.pf");
+                    string rulesDir = Path.GetTempPath();
+                    if (_scriptRunnerOverride == null && !Environment.IsPrivilegedProcess)
+                    {
+                        // Make sure the privileged session helper is up (one admin prompt) so the rules file can live in its private directory.
+                        (int probeExit, _, string probeErr) = await RunPrivilegedAsync($"{PfctlPath} -a '{AnchorName}' -sr", allowPrompt: true, ct);
+                        if (probeExit != 0 && !MacPrivilegedHelper.IsRunning)
+                        {
+                            string probeMessage = probeErr.Contains("User canceled", StringComparison.OrdinalIgnoreCase) || probeErr.Contains("(-128)", StringComparison.Ordinal)
+                                ? "Administrator permission was not granted."
+                                : (string.IsNullOrWhiteSpace(probeErr) ? $"pfctl exited with {probeExit}" : probeErr);
+                            await _loggerService.LogWarningAsync($"pf update failed: {probeMessage}");
+                            return (false, probeMessage);
+                        }
+
+                        rulesDir = MacPrivilegedHelper.RulesDirectory ?? rulesDir;
+                    }
+
+                    rulesFile = Path.Combine(rulesDir, $"spplus_{Guid.NewGuid():N}.pf");
                     await File.WriteAllTextAsync(rulesFile, BuildAnchorRules(entries.Values.Select(e => (e.Label, e.Ips))), ct);
                     // -f loads the anchor atomically; -e enables pf if it is off (a no-op error if already on).
                     script = $"{PfctlPath} -a '{AnchorName}' -f '{rulesFile}' && ({PfctlPath} -e 2>/dev/null || true)";
@@ -649,10 +666,31 @@ namespace ServerPickerX.Services.SystemFirewalls
                 return await RunAsync("/bin/sh", ["-c", shellScript], ct);
             }
 
+            // Once the session helper is up, every later change goes through it with no further prompt.
+            bool mapped = MacPrivilegedHelper.TryMapScript(shellScript, out string helperCommand, out string? helperArgument);
+            if (mapped && MacPrivilegedHelper.IsRunning)
+            {
+                var viaHelper = await MacPrivilegedHelper.RunAsync(helperCommand, helperArgument, allowPrompt: false, RunAsync, ct);
+                if (viaHelper != null)
+                {
+                    return viaHelper.Value;
+                }
+            }
+
             (int exit, string stdOut, string stdErr) = await RunAsync("/usr/bin/sudo", ["-n", "/bin/sh", "-c", shellScript], ct);
             if (exit == 0 || !allowPrompt)
             {
                 return (exit, stdOut, stdErr);
+            }
+
+            if (mapped)
+            {
+                // First privileged action of the session: one admin prompt starts the helper, then it serves every later request.
+                var started = await MacPrivilegedHelper.RunAsync(helperCommand, helperArgument, allowPrompt: true, RunAsync, ct);
+                if (started != null)
+                {
+                    return started.Value;
+                }
             }
 
             string escaped = shellScript.Replace("\\", "\\\\").Replace("\"", "\\\"");

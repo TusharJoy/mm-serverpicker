@@ -1482,6 +1482,134 @@ namespace ServerPickerX.ViewModels
             }
         }
 
+        // ---- Quick region switching (used by the tray / menu bar icon) ----
+
+        /// <summary>Short text describing which regions currently let game traffic through.</summary>
+        public string GetActiveRegionSummary()
+        {
+            if (SelectedGame == null || AllServers.Count == 0)
+            {
+                return "No game loaded";
+            }
+
+            List<ServerModel> open = AllServers.Where(s => s.FirewallState == ServerFirewallState.Unblocked).ToList();
+            if (open.Count == AllServers.Count)
+            {
+                return "All regions open";
+            }
+
+            if (open.Count == 0)
+            {
+                return "All regions blocked";
+            }
+
+            return open.Count <= 2
+                ? string.Join(", ", open.Select(s => s.Name))
+                : $"{open.Count} regions open";
+        }
+
+        /// <summary>Servers worth offering in the tray: pinned ones plus anything in Singapore, else the lowest-ping few.</summary>
+        public IReadOnlyList<ServerModel> GetQuickSwitchServers()
+        {
+            static bool IsSingapore(ServerModel s) =>
+                s.Name.Contains("Singapore", StringComparison.OrdinalIgnoreCase) ||
+                s.Description.Contains("Singapore", StringComparison.OrdinalIgnoreCase);
+
+            List<ServerModel> list = AllServers.Where(s => s.IsPinned || IsSingapore(s)).ToList();
+            if (list.Count == 0)
+            {
+                list = AllServers
+                    .Where(s => s.LastRttMs.HasValue)
+                    .OrderBy(s => s.LastRttMs)
+                    .Take(8)
+                    .ToList();
+            }
+
+            return list;
+        }
+
+        /// <summary>Lets <paramref name="target"/> through and blocks every other server for the active game.</summary>
+        public async Task PlayOnlyRegionAsync(ServerModel target)
+        {
+            if (SelectedGame == null || IsBusyOperation)
+            {
+                return;
+            }
+
+            if (target.FirewallState == ServerFirewallState.Blocked)
+            {
+                IsBusyOperation = true;
+                try
+                {
+                    FirewallOperationResult unblock = await _firewallService.UnblockServersAsync(
+                        SelectedGame.Id, SelectedGame.GameMode, [target]);
+                    if (!unblock.Succeeded)
+                    {
+                        string err = string.IsNullOrWhiteSpace(unblock.ErrorMessage)
+                            ? $"Could not unblock {target.Name}."
+                            : unblock.ErrorMessage;
+                        _audioService.Play(TactileSoundKind.Error);
+                        RecordActivity("Firewall", err, ToastSeverity.Error);
+                        AddToast("Switch Failed", err, ToastSeverity.Error);
+                        return;
+                    }
+                }
+                finally
+                {
+                    IsBusyOperation = false;
+                }
+            }
+
+            List<ServerModel> others = AllServers
+                .Where(s => !ReferenceEquals(s, target) && s.FirewallState != ServerFirewallState.Blocked)
+                .ToList();
+            if (others.Count > 0)
+            {
+                await ExecuteBlockServersAsync(others);
+            }
+            else
+            {
+                await RefreshServerFirewallStatesAsync();
+            }
+
+            AddToast("Region Switched", $"Playing on {target.Name} only.", ToastSeverity.Success);
+        }
+
+        /// <summary>Removes every ServerPicker+ block for the active game.</summary>
+        public async Task AllowAllRegionsAsync()
+        {
+            if (SelectedGame == null || IsBusyOperation)
+            {
+                return;
+            }
+
+            List<ServerModel> blocked = AllServers.Where(s => s.FirewallState == ServerFirewallState.Blocked).ToList();
+            if (blocked.Count == 0)
+            {
+                return;
+            }
+
+            IsBusyOperation = true;
+            try
+            {
+                FirewallOperationResult result = await _firewallService.UnblockServersAsync(
+                    SelectedGame.Id, SelectedGame.GameMode, blocked);
+                await RefreshServerFirewallStatesAsync();
+                if (result.Succeeded)
+                {
+                    AddToast("Regions Open", "All regions are allowed again.", ToastSeverity.Success);
+                }
+                else
+                {
+                    AddToast("Unblock Failed", string.IsNullOrWhiteSpace(result.ErrorMessage) ? "Could not unblock servers." : result.ErrorMessage, ToastSeverity.Error);
+                }
+            }
+            finally
+            {
+                IsBusyOperation = false;
+            }
+        }
+
         [RelayCommand(CanExecute = nameof(CanUnblockSelected))]
         private async Task UnblockSelectedAsync()
         {

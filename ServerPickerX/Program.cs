@@ -28,11 +28,20 @@ namespace ServerPickerX
                 builder = builder.With(new X11PlatformOptions { RenderingMode = ResolveLinuxRenderMode() });
             }
 
+            if (OperatingSystem.IsMacOS())
+            {
+                // Native look: use the macOS system UI font (San Francisco) instead of the bundled Inter.
+                builder = builder.With(new FontManagerOptions { DefaultFamilyName = ".AppleSystemUIFont" });
+            }
+            else
+            {
+                builder = builder.WithInterFont();
+            }
+
             return builder
 #if DEBUG
                 .WithDeveloperTools()
 #endif
-                .WithInterFont()
                 .LogToTrace();
         }
 
