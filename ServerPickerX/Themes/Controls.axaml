@@ -2,20 +2,20 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <!-- Global Typography & Focus Visuals -->
     <Style Selector="Window">
-        <Setter Property="Background" Value="{StaticResource OledCanvasBrush}" />
-        <Setter Property="Foreground" Value="{StaticResource OledTextPrimaryBrush}" />
+        <Setter Property="Background" Value="{DynamicResource OledCanvasBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OledTextPrimaryBrush}" />
         <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
     </Style>
 
     <Style Selector="TextBlock">
-        <Setter Property="Foreground" Value="{StaticResource OledTextPrimaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OledTextPrimaryBrush}" />
     </Style>
 
     <!-- Primary Monochromatic Action Button -->
     <Style Selector="Button.oled-primary-btn">
-        <Setter Property="Background" Value="#F5F5F5" />
-        <Setter Property="Foreground" Value="#000000" />
-        <Setter Property="BorderBrush" Value="#FFFFFF" />
+        <Setter Property="Background" Value="{DynamicResource OledPrimaryBtnBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OledOnAccentBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource OledFocusBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="6" />
         <Setter Property="Padding" Value="14,7" />
@@ -29,8 +29,8 @@
             </Transitions>
         </Setter>
         <Style Selector="^:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#FFFFFF" />
-            <Setter Property="Foreground" Value="#000000" />
+            <Setter Property="Background" Value="{DynamicResource OledPrimaryBtnHoverBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource OledOnAccentBrush}" />
         </Style>
         <Style Selector="^:pressed">
             <Setter Property="RenderTransform" Value="scale(0.98)" />
@@ -42,9 +42,9 @@
 
     <!-- Secondary Surface Button -->
     <Style Selector="Button.oled-btn">
-        <Setter Property="Background" Value="{StaticResource OledElevatedBrush}" />
-        <Setter Property="Foreground" Value="{StaticResource OledTextPrimaryBrush}" />
-        <Setter Property="BorderBrush" Value="{StaticResource OledBorderBrush}" />
+        <Setter Property="Background" Value="{DynamicResource OledElevatedBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OledTextPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource OledBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="6" />
         <Setter Property="Padding" Value="12,7" />
@@ -59,9 +59,9 @@
             </Transitions>
         </Setter>
         <Style Selector="^:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="{StaticResource OledHoverBrush}" />
-            <Setter Property="BorderBrush" Value="{StaticResource OledHoverBorderBrush}" />
-            <Setter Property="Foreground" Value="{StaticResource OledTextPrimaryBrush}" />
+            <Setter Property="Background" Value="{DynamicResource OledHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource OledHoverBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource OledTextPrimaryBrush}" />
         </Style>
         <Style Selector="^:pressed">
             <Setter Property="RenderTransform" Value="scale(0.98)" />
@@ -73,9 +73,9 @@
 
     <!-- Danger / Block Action Button -->
     <Style Selector="Button.oled-danger-btn">
-        <Setter Property="Background" Value="{StaticResource SemanticRedTintBrush}" />
-        <Setter Property="Foreground" Value="{StaticResource SemanticRedBrush}" />
-        <Setter Property="BorderBrush" Value="{StaticResource SemanticRedBorderBrush}" />
+        <Setter Property="Background" Value="{DynamicResource SemanticRedTintBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource SemanticRedBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SemanticRedBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="6" />
         <Setter Property="Padding" Value="12,7" />
@@ -83,9 +83,9 @@
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Cursor" Value="Hand" />
         <Style Selector="^:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#2AF04455" />
-            <Setter Property="BorderBrush" Value="{StaticResource SemanticRedBrush}" />
-            <Setter Property="Foreground" Value="#FF6B7A" />
+            <Setter Property="Background" Value="{DynamicResource SemanticRedTintBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SemanticRedBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource SemanticRedTextBrush}" />
         </Style>
         <Style Selector="^:pressed">
             <Setter Property="RenderTransform" Value="scale(0.98)" />
@@ -97,9 +97,9 @@
 
     <!-- Success / Unblock Action Button -->
     <Style Selector="Button.oled-success-btn">
-        <Setter Property="Background" Value="{StaticResource SemanticGreenTintBrush}" />
-        <Setter Property="Foreground" Value="{StaticResource SemanticGreenBrush}" />
-        <Setter Property="BorderBrush" Value="{StaticResource SemanticGreenBorderBrush}" />
+        <Setter Property="Background" Value="{DynamicResource SemanticGreenTintBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource SemanticGreenBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SemanticGreenBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="6" />
         <Setter Property="Padding" Value="12,7" />
@@ -107,9 +107,9 @@
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Cursor" Value="Hand" />
         <Style Selector="^:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#2A4ADE80" />
-            <Setter Property="BorderBrush" Value="{StaticResource SemanticGreenBrush}" />
-            <Setter Property="Foreground" Value="#86EFAC" />
+            <Setter Property="Background" Value="{DynamicResource SemanticGreenTintBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SemanticGreenBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource SemanticGreenTextBrush}" />
         </Style>
         <Style Selector="^:pressed">
             <Setter Property="RenderTransform" Value="scale(0.98)" />
@@ -122,23 +122,23 @@
     <!-- Icon-Only Compact Button -->
     <Style Selector="Button.oled-icon-btn">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{StaticResource OledTextSecondaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OledTextSecondaryBrush}" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="6" />
         <Setter Property="Padding" Value="8,6" />
         <Setter Property="Cursor" Value="Hand" />
         <Style Selector="^:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="{StaticResource OledElevatedBrush}" />
-            <Setter Property="BorderBrush" Value="{StaticResource OledBorderBrush}" />
-            <Setter Property="Foreground" Value="{StaticResource OledTextPrimaryBrush}" />
+            <Setter Property="Background" Value="{DynamicResource OledElevatedBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource OledBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource OledTextPrimaryBrush}" />
         </Style>
     </Style>
 
     <!-- Sidebar Navigation Button -->
     <Style Selector="Button.oled-nav-btn">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{StaticResource OledTextSecondaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OledTextSecondaryBrush}" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="6" />
@@ -149,60 +149,60 @@
         <Setter Property="FontWeight" Value="Medium" />
         <Setter Property="Cursor" Value="Hand" />
         <Style Selector="^:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="{StaticResource OledCardBrush}" />
-            <Setter Property="BorderBrush" Value="{StaticResource OledBorderBrush}" />
-            <Setter Property="Foreground" Value="{StaticResource OledTextPrimaryBrush}" />
+            <Setter Property="Background" Value="{DynamicResource OledCardBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource OledBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource OledTextPrimaryBrush}" />
         </Style>
         <Style Selector="^.active /template/ ContentPresenter">
-            <Setter Property="Background" Value="{StaticResource OledElevatedBrush}" />
-            <Setter Property="BorderBrush" Value="#404040" />
-            <Setter Property="Foreground" Value="{StaticResource OledTextPrimaryBrush}" />
+            <Setter Property="Background" Value="{DynamicResource OledElevatedBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource OledStrongBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource OledTextPrimaryBrush}" />
         </Style>
     </Style>
 
     <!-- Monochromatic TextBox -->
     <Style Selector="TextBox.oled-input">
-        <Setter Property="Background" Value="{StaticResource OledCardBrush}" />
-        <Setter Property="Foreground" Value="{StaticResource OledTextPrimaryBrush}" />
-        <Setter Property="CaretBrush" Value="{StaticResource OledFocusBrush}" />
-        <Setter Property="BorderBrush" Value="{StaticResource OledBorderBrush}" />
+        <Setter Property="Background" Value="{DynamicResource OledCardBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OledTextPrimaryBrush}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource OledFocusBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource OledBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="6" />
         <Setter Property="Padding" Value="10,7" />
         <Setter Property="FontSize" Value="12.5" />
         <Style Selector="^:pointerover /template/ Border#PART_BorderElement">
-            <Setter Property="Background" Value="{StaticResource OledElevatedBrush}" />
-            <Setter Property="BorderBrush" Value="{StaticResource OledHoverBorderBrush}" />
+            <Setter Property="Background" Value="{DynamicResource OledElevatedBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource OledHoverBorderBrush}" />
         </Style>
         <Style Selector="^:focus /template/ Border#PART_BorderElement">
-            <Setter Property="Background" Value="{StaticResource OledElevatedBrush}" />
-            <Setter Property="BorderBrush" Value="{StaticResource OledFocusBrush}" />
+            <Setter Property="Background" Value="{DynamicResource OledElevatedBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource OledFocusBrush}" />
         </Style>
     </Style>
 
     <!-- Monochromatic ComboBox -->
     <Style Selector="ComboBox.oled-combo">
-        <Setter Property="Background" Value="{StaticResource OledElevatedBrush}" />
-        <Setter Property="Foreground" Value="{StaticResource OledTextPrimaryBrush}" />
-        <Setter Property="BorderBrush" Value="{StaticResource OledBorderBrush}" />
+        <Setter Property="Background" Value="{DynamicResource OledElevatedBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OledTextPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource OledBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="6" />
         <Setter Property="Padding" Value="10,6" />
         <Setter Property="FontSize" Value="12.5" />
         <Style Selector="^:pointerover /template/ Border#Background">
-            <Setter Property="Background" Value="{StaticResource OledHoverBrush}" />
-            <Setter Property="BorderBrush" Value="{StaticResource OledHoverBorderBrush}" />
+            <Setter Property="Background" Value="{DynamicResource OledHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource OledHoverBorderBrush}" />
         </Style>
         <Style Selector="^:focus /template/ Border#Background">
-            <Setter Property="BorderBrush" Value="{StaticResource OledFocusBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource OledFocusBrush}" />
         </Style>
     </Style>
 
     <!-- ToolTip -->
     <Style Selector="ToolTip">
-        <Setter Property="Background" Value="#141414" />
-        <Setter Property="Foreground" Value="#F5F5F5" />
-        <Setter Property="BorderBrush" Value="#333333" />
+        <Setter Property="Background" Value="{DynamicResource OledPopupBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OledTextPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource OledStrongBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="6" />
         <Setter Property="Padding" Value="8,5" />
@@ -213,7 +213,7 @@
     <Style Selector="Control:focus-visible">
         <Setter Property="FocusAdorner">
             <FocusAdornerTemplate>
-                <Border BorderBrush="#FFFFFF"
+                <Border BorderBrush="{DynamicResource OledFocusBrush}"
                         BorderThickness="1.5"
                         CornerRadius="6"
                         Margin="-2" />
@@ -226,10 +226,10 @@
         <Setter Property="AllowAutoHide" Value="True" />
     </Style>
     <Style Selector="ScrollBar /template/ Thumb">
-        <Setter Property="Background" Value="#2D2D2D" />
+        <Setter Property="Background" Value="{DynamicResource OledSelectedBrush}" />
         <Setter Property="CornerRadius" Value="4" />
     </Style>
     <Style Selector="ScrollBar /template/ Thumb:pointerover">
-        <Setter Property="Background" Value="#555555" />
+        <Setter Property="Background" Value="{DynamicResource OledHoverBorderBrush}" />
     </Style>
 </Styles>

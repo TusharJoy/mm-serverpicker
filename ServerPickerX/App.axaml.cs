@@ -33,6 +33,12 @@ namespace ServerPickerX
         public override void Initialize()
         {
             AvaloniaXamlLoader.Load(this);
+
+            if (OperatingSystem.IsMacOS())
+            {
+                // macOS follows the system light/dark appearance; Windows and Linux keep the OLED dark look.
+                RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Default;
+            }
         }
 
         // macOS: Cmd+, from the app menu opens Settings (the app-level NativeMenu is ignored on Windows and Linux).

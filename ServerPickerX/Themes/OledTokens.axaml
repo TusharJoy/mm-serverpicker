@@ -1,90 +1,120 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <!-- Override FluentTheme system accent colors so Avalonia never leaks default blue/purple -->
-    <Color x:Key="SystemAccentColor">#E5E5E5</Color>
-    <Color x:Key="SystemAccentColorDark1">#D4D4D4</Color>
-    <Color x:Key="SystemAccentColorDark2">#A3A3A3</Color>
-    <Color x:Key="SystemAccentColorDark3">#737373</Color>
-    <Color x:Key="SystemAccentColorLight1">#F5F5F5</Color>
-    <Color x:Key="SystemAccentColorLight2">#FAFAFA</Color>
-    <Color x:Key="SystemAccentColorLight3">#FFFFFF</Color>
-
-    <!-- Core True OLED Monochromatic Palette -->
-    <Color x:Key="OledCanvasColor">#000000</Color>
-    <Color x:Key="OledShellColor">#080808</Color>
-    <Color x:Key="OledCardColor">#101010</Color>
-    <Color x:Key="OledElevatedColor">#181818</Color>
-    <Color x:Key="OledHoverColor">#1C1C1C</Color>
-    <Color x:Key="OledSelectedColor">#202020</Color>
-
-    <Color x:Key="OledBorderColor">#262626</Color>
-    <Color x:Key="OledHoverBorderColor">#555555</Color>
-    <Color x:Key="OledSelectedBorderColor">#E5E5E5</Color>
-    <Color x:Key="OledSubtleBorderColor">#1B1B1B</Color>
-
-    <Color x:Key="OledTextPrimaryColor">#F5F5F5</Color>
-    <Color x:Key="OledTextSecondaryColor">#A3A3A3</Color>
-    <Color x:Key="OledTextMutedColor">#808080</Color>
-
-    <Color x:Key="OledAccentColor">#E5E5E5</Color>
-    <Color x:Key="OledFocusColor">#FFFFFF</Color>
-
-    <!-- Semantic Colors (status only, never decorative) -->
-    <Color x:Key="SemanticGreenColor">#4ADE80</Color>
-    <Color x:Key="SemanticAmberColor">#FBBF24</Color>
-    <Color x:Key="SemanticRedColor">#F04455</Color>
-
-    <!-- Brushes -->
-    <SolidColorBrush x:Key="OledCanvasBrush" Color="{StaticResource OledCanvasColor}" />
-    <SolidColorBrush x:Key="OledShellBrush" Color="{StaticResource OledShellColor}" />
-    <SolidColorBrush x:Key="OledCardBrush" Color="{StaticResource OledCardColor}" />
-    <SolidColorBrush x:Key="OledElevatedBrush" Color="{StaticResource OledElevatedColor}" />
-    <SolidColorBrush x:Key="OledHoverBrush" Color="{StaticResource OledHoverColor}" />
-    <SolidColorBrush x:Key="OledSelectedBrush" Color="{StaticResource OledSelectedColor}" />
-
-    <SolidColorBrush x:Key="OledBorderBrush" Color="{StaticResource OledBorderColor}" />
-    <SolidColorBrush x:Key="OledHoverBorderBrush" Color="{StaticResource OledHoverBorderColor}" />
-    <SolidColorBrush x:Key="OledSelectedBorderBrush" Color="{StaticResource OledSelectedBorderColor}" />
-    <SolidColorBrush x:Key="OledSubtleBorderBrush" Color="{StaticResource OledSubtleBorderColor}" />
-
-    <SolidColorBrush x:Key="OledTextPrimaryBrush" Color="{StaticResource OledTextPrimaryColor}" />
-    <SolidColorBrush x:Key="OledTextSecondaryBrush" Color="{StaticResource OledTextSecondaryColor}" />
-    <SolidColorBrush x:Key="OledTextMutedBrush" Color="{StaticResource OledTextMutedColor}" />
-
-    <SolidColorBrush x:Key="OledAccentBrush" Color="{StaticResource OledAccentColor}" />
-    <SolidColorBrush x:Key="OledFocusBrush" Color="{StaticResource OledFocusColor}" />
-
-    <SolidColorBrush x:Key="SemanticGreenBrush" Color="{StaticResource SemanticGreenColor}" />
-    <SolidColorBrush x:Key="SemanticGreenTintBrush" Color="#184ADE80" />
-    <SolidColorBrush x:Key="SemanticGreenBorderBrush" Color="#444ADE80" />
-
-    <SolidColorBrush x:Key="SemanticAmberBrush" Color="{StaticResource SemanticAmberColor}" />
-    <SolidColorBrush x:Key="SemanticAmberTintBrush" Color="#18FBBF24" />
-    <SolidColorBrush x:Key="SemanticAmberBorderBrush" Color="#44FBBF24" />
-
-    <SolidColorBrush x:Key="SemanticRedBrush" Color="{StaticResource SemanticRedColor}" />
-    <SolidColorBrush x:Key="SemanticRedTintBrush" Color="#18F04455" />
-    <SolidColorBrush x:Key="SemanticRedBorderBrush" Color="#44F04455" />
-
-    <!-- Fluent Control Accent Overrides -->
-    <SolidColorBrush x:Key="TextControlSelectionHighlightColor" Color="#40FFFFFF" />
-    <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="#F5F5F5" />
-    <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" Color="#FFFFFF" />
-    <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed" Color="#D4D4D4" />
-    <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="#000000" />
-    <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" Color="#000000" />
-    <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" Color="#000000" />
-    <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#E5E5E5" />
-    <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#FFFFFF" />
-    <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#D4D4D4" />
-    <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="#000000" />
-    <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver" Color="#000000" />
-    <SolidColorBrush x:Key="SliderTrackValueFill" Color="#E5E5E5" />
-    <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="#FFFFFF" />
-    <SolidColorBrush x:Key="SliderTrackValueFillPressed" Color="#D4D4D4" />
-    <SolidColorBrush x:Key="SliderThumbBackground" Color="#F5F5F5" />
-    <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="#FFFFFF" />
-    <SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="#D4D4D4" />
+    <!-- Theme-aware tokens. Windows/Linux stay on the Dark (OLED) variant; macOS follows the system appearance. -->
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="OledCanvasBrush" Color="#000000" />
+            <SolidColorBrush x:Key="OledShellBrush" Color="#080808" />
+            <SolidColorBrush x:Key="OledCardBrush" Color="#101010" />
+            <SolidColorBrush x:Key="OledElevatedBrush" Color="#181818" />
+            <SolidColorBrush x:Key="OledHoverBrush" Color="#1C1C1C" />
+            <SolidColorBrush x:Key="OledSelectedBrush" Color="#202020" />
+            <SolidColorBrush x:Key="OledBorderBrush" Color="#262626" />
+            <SolidColorBrush x:Key="OledHoverBorderBrush" Color="#555555" />
+            <SolidColorBrush x:Key="OledSelectedBorderBrush" Color="#E5E5E5" />
+            <SolidColorBrush x:Key="OledSubtleBorderBrush" Color="#1B1B1B" />
+            <SolidColorBrush x:Key="OledStrongBorderBrush" Color="#404040" />
+            <SolidColorBrush x:Key="OledDividerBrush" Color="#222222" />
+            <SolidColorBrush x:Key="OledInsetBrush" Color="#0A0A0A" />
+            <SolidColorBrush x:Key="OledPopupBrush" Color="#141414" />
+            <SolidColorBrush x:Key="OledScrimBrush" Color="#CC000000" />
+            <SolidColorBrush x:Key="OledTextPrimaryBrush" Color="#F5F5F5" />
+            <SolidColorBrush x:Key="OledTextSecondaryBrush" Color="#A3A3A3" />
+            <SolidColorBrush x:Key="OledTextMutedBrush" Color="#808080" />
+            <SolidColorBrush x:Key="OledAccentBrush" Color="#E5E5E5" />
+            <SolidColorBrush x:Key="OledFocusBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="OledOnAccentBrush" Color="#000000" />
+            <SolidColorBrush x:Key="OledPrimaryBtnBrush" Color="#F5F5F5" />
+            <SolidColorBrush x:Key="OledPrimaryBtnHoverBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="OledSidebarBrush" Color="#E6080808" />
+            <SolidColorBrush x:Key="SemanticGreenBrush" Color="#4ADE80" />
+            <SolidColorBrush x:Key="SemanticGreenTintBrush" Color="#184ADE80" />
+            <SolidColorBrush x:Key="SemanticGreenBorderBrush" Color="#444ADE80" />
+            <SolidColorBrush x:Key="SemanticAmberBrush" Color="#FBBF24" />
+            <SolidColorBrush x:Key="SemanticAmberTintBrush" Color="#18FBBF24" />
+            <SolidColorBrush x:Key="SemanticAmberBorderBrush" Color="#44FBBF24" />
+            <SolidColorBrush x:Key="SemanticRedBrush" Color="#F04455" />
+            <SolidColorBrush x:Key="SemanticRedTintBrush" Color="#18F04455" />
+            <SolidColorBrush x:Key="SemanticRedBorderBrush" Color="#44F04455" />
+            <SolidColorBrush x:Key="SemanticRedTextBrush" Color="#FF6B7A" />
+            <SolidColorBrush x:Key="SemanticGreenTextBrush" Color="#86EFAC" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="#F5F5F5" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed" Color="#E5E5E5" />
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="#000000" />
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" Color="#000000" />
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" Color="#000000" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#E5E5E5" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#E5E5E5" />
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="#000000" />
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver" Color="#000000" />
+            <SolidColorBrush x:Key="SliderTrackValueFill" Color="#E5E5E5" />
+            <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="SliderTrackValueFillPressed" Color="#E5E5E5" />
+            <SolidColorBrush x:Key="SliderThumbBackground" Color="#F5F5F5" />
+            <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="#E5E5E5" />
+            <SolidColorBrush x:Key="TextControlSelectionHighlightColor" Color="#40FFFFFF" />
+            <Color x:Key="SystemAccentColor">#E5E5E5</Color>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="OledCanvasBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="OledShellBrush" Color="#F2F2F4" />
+            <SolidColorBrush x:Key="OledCardBrush" Color="#F7F7F9" />
+            <SolidColorBrush x:Key="OledElevatedBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="OledHoverBrush" Color="#EDEDF0" />
+            <SolidColorBrush x:Key="OledSelectedBrush" Color="#E3E3E8" />
+            <SolidColorBrush x:Key="OledBorderBrush" Color="#D9D9DE" />
+            <SolidColorBrush x:Key="OledHoverBorderBrush" Color="#B5B5BC" />
+            <SolidColorBrush x:Key="OledSelectedBorderBrush" Color="#007AFF" />
+            <SolidColorBrush x:Key="OledSubtleBorderBrush" Color="#E8E8EC" />
+            <SolidColorBrush x:Key="OledStrongBorderBrush" Color="#C8C8CE" />
+            <SolidColorBrush x:Key="OledDividerBrush" Color="#E3E3E7" />
+            <SolidColorBrush x:Key="OledInsetBrush" Color="#F0F0F3" />
+            <SolidColorBrush x:Key="OledPopupBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="OledScrimBrush" Color="#66000000" />
+            <SolidColorBrush x:Key="OledTextPrimaryBrush" Color="#1D1D1F" />
+            <SolidColorBrush x:Key="OledTextSecondaryBrush" Color="#5E5E66" />
+            <SolidColorBrush x:Key="OledTextMutedBrush" Color="#86868B" />
+            <SolidColorBrush x:Key="OledAccentBrush" Color="#007AFF" />
+            <SolidColorBrush x:Key="OledFocusBrush" Color="#007AFF" />
+            <SolidColorBrush x:Key="OledOnAccentBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="OledPrimaryBtnBrush" Color="#007AFF" />
+            <SolidColorBrush x:Key="OledPrimaryBtnHoverBrush" Color="#2F8CFF" />
+            <SolidColorBrush x:Key="OledSidebarBrush" Color="#CCF2F2F4" />
+            <SolidColorBrush x:Key="SemanticGreenBrush" Color="#1F9D55" />
+            <SolidColorBrush x:Key="SemanticGreenTintBrush" Color="#181F9D55" />
+            <SolidColorBrush x:Key="SemanticGreenBorderBrush" Color="#441F9D55" />
+            <SolidColorBrush x:Key="SemanticAmberBrush" Color="#C77700" />
+            <SolidColorBrush x:Key="SemanticAmberTintBrush" Color="#18C77700" />
+            <SolidColorBrush x:Key="SemanticAmberBorderBrush" Color="#44C77700" />
+            <SolidColorBrush x:Key="SemanticRedBrush" Color="#D92D3F" />
+            <SolidColorBrush x:Key="SemanticRedTintBrush" Color="#18D92D3F" />
+            <SolidColorBrush x:Key="SemanticRedBorderBrush" Color="#44D92D3F" />
+            <SolidColorBrush x:Key="SemanticRedTextBrush" Color="#C0182B" />
+            <SolidColorBrush x:Key="SemanticGreenTextBrush" Color="#17803F" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="#007AFF" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" Color="#2F8CFF" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed" Color="#007AFF" />
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#007AFF" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#2F8CFF" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#007AFF" />
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="SliderTrackValueFill" Color="#007AFF" />
+            <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="#2F8CFF" />
+            <SolidColorBrush x:Key="SliderTrackValueFillPressed" Color="#007AFF" />
+            <SolidColorBrush x:Key="SliderThumbBackground" Color="#007AFF" />
+            <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="#2F8CFF" />
+            <SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="#007AFF" />
+            <SolidColorBrush x:Key="TextControlSelectionHighlightColor" Color="#40007AFF" />
+            <Color x:Key="SystemAccentColor">#007AFF</Color>
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
 
     <!-- Typography & Radii -->
     <x:Double x:Key="FontSizeTitle">22</x:Double>

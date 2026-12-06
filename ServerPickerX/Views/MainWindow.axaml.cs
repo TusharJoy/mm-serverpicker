@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Input;
+using Avalonia.Media;
 using Avalonia.Interactivity;
 using Avalonia.Platform;
 using Avalonia.Threading;
@@ -54,6 +55,11 @@ namespace ServerPickerX.Views
                 ExtendClientAreaTitleBarHeightHint = -1;
                 WindowButtons.IsVisible = false;
                 TitleContent.Margin = new Thickness(80, 0, 0, 0);
+
+                // Sidebar and title bar are translucent: let macOS blur the desktop behind them (vibrancy).
+                TransparencyLevelHint = [WindowTransparencyLevel.AcrylicBlur, WindowTransparencyLevel.Blur];
+                Background = Brushes.Transparent;
+                RootBorder.Background = Brushes.Transparent;
             }
 
             _shellViewModel = ServiceLocator.GetRequiredService<MainShellViewModel>();

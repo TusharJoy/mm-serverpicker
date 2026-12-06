@@ -19,8 +19,8 @@
     <Grid ColumnDefinitions="184,*">
         <!-- Category Rail -->
         <Border Grid.Column="0"
-                Background="{StaticResource OledShellBrush}"
-                BorderBrush="{StaticResource OledBorderBrush}"
+                Background="{DynamicResource OledShellBrush}"
+                BorderBrush="{DynamicResource OledBorderBrush}"
                 BorderThickness="0,0,1,0"
                 Padding="12,16">
             <StackPanel Spacing="4">
@@ -29,7 +29,7 @@
                            FontWeight="SemiBold"
                            LetterSpacing="0.8"
                            Margin="8,0,0,6"
-                           Foreground="{StaticResource OledTextMutedBrush}" />
+                           Foreground="{DynamicResource OledTextMutedBrush}" />
 
                 <TextBox Classes="oled-input"
                          Text="{Binding SettingsSearchText}"
@@ -41,14 +41,14 @@
                            IsVisible="{Binding HasSettingsSearchQuery}"
                            FontSize="10.5"
                            Margin="4,0,0,6"
-                           Foreground="{StaticResource OledTextSecondaryBrush}" />
+                           Foreground="{DynamicResource OledTextSecondaryBrush}" />
 
                 <Button Classes="oled-nav-btn"
                         Classes.active="{Binding IsGeneralSettingsVisible}"
                         Command="{Binding SelectSettingsCategoryCommand}"
                         CommandParameter="{x:Static vm:SettingsCategory.General}">
                     <StackPanel Orientation="Horizontal" Spacing="9">
-                        <PathIcon Data="{StaticResource IconSliders}" Width="14" Height="14" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                        <PathIcon Data="{StaticResource IconSliders}" Width="14" Height="14" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                         <TextBlock Text="General" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
@@ -57,7 +57,7 @@
                         Command="{Binding SelectSettingsCategoryCommand}"
                         CommandParameter="{x:Static vm:SettingsCategory.Appearance}">
                     <StackPanel Orientation="Horizontal" Spacing="9">
-                        <PathIcon Data="{StaticResource IconPalette}" Width="14" Height="14" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                        <PathIcon Data="{StaticResource IconPalette}" Width="14" Height="14" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                         <TextBlock Text="Appearance" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
@@ -66,7 +66,7 @@
                         Command="{Binding SelectSettingsCategoryCommand}"
                         CommandParameter="{x:Static vm:SettingsCategory.Audio}">
                     <StackPanel Orientation="Horizontal" Spacing="9">
-                        <PathIcon Data="{StaticResource IconVolume}" Width="14" Height="14" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                        <PathIcon Data="{StaticResource IconVolume}" Width="14" Height="14" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                         <TextBlock Text="Audio" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
@@ -75,7 +75,7 @@
                         Command="{Binding SelectSettingsCategoryCommand}"
                         CommandParameter="{x:Static vm:SettingsCategory.Diagnostics}">
                     <StackPanel Orientation="Horizontal" Spacing="9">
-                        <PathIcon Data="{StaticResource IconActivity}" Width="14" Height="14" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                        <PathIcon Data="{StaticResource IconActivity}" Width="14" Height="14" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                         <TextBlock Text="Diagnostics" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
@@ -84,7 +84,7 @@
                         Command="{Binding SelectSettingsCategoryCommand}"
                         CommandParameter="{x:Static vm:SettingsCategory.Recovery}">
                     <StackPanel Orientation="Horizontal" Spacing="9">
-                        <PathIcon Data="{StaticResource IconRotateCcw}" Width="14" Height="14" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                        <PathIcon Data="{StaticResource IconRotateCcw}" Width="14" Height="14" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                         <TextBlock Text="Recovery" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
@@ -93,7 +93,7 @@
                         Command="{Binding SelectSettingsCategoryCommand}"
                         CommandParameter="{x:Static vm:SettingsCategory.About}">
                     <StackPanel Orientation="Horizontal" Spacing="9">
-                        <PathIcon Data="{StaticResource IconInfo}" Width="14" Height="14" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                        <PathIcon Data="{StaticResource IconInfo}" Width="14" Height="14" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                         <TextBlock Text="About" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
@@ -102,7 +102,7 @@
 
         <!-- Category Content -->
         <ScrollViewer Grid.Column="1"
-                      Background="{StaticResource OledCanvasBrush}"
+                      Background="{DynamicResource OledCanvasBrush}"
                       HorizontalScrollBarVisibility="Disabled"
                       VerticalScrollBarVisibility="Auto">
             <Grid Margin="28,22" MaxWidth="680" HorizontalAlignment="Stretch">
@@ -111,73 +111,73 @@
                 <StackPanel IsVisible="{Binding IsGeneralSettingsVisible}" Spacing="16">
                     <TextBlock Text="General" FontSize="20" FontWeight="SemiBold" />
 
-                    <Border Background="{StaticResource OledCardBrush}" BorderBrush="{StaticResource OledBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="18">
+                    <Border Background="{DynamicResource OledCardBrush}" BorderBrush="{DynamicResource OledBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="18">
                         <StackPanel Spacing="14">
                             <Grid ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,18,0">
                                     <TextBlock Text="Close Button Behavior" FontSize="13.5" FontWeight="Medium" />
-                                    <TextBlock Text="Choose whether closing the window exits ServerPicker+ or minimizes to system tray." FontSize="11.5" TextWrapping="Wrap" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                    <TextBlock Text="Choose whether closing the window exits ServerPicker+ or minimizes to system tray." FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                                 </StackPanel>
                                 <ComboBox Grid.Column="1" Classes="oled-combo" Width="168" ItemsSource="{Binding CloseBehaviorOptions}" SelectedItem="{Binding SelectedCloseBehavior}" />
                             </Grid>
 
-                            <Separator Background="#222222" Height="1" />
+                            <Separator Background="{DynamicResource OledDividerBrush}" Height="1" />
 
                             <Grid ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,18,0">
                                     <TextBlock Text="Unblock Servers on Exit" FontSize="13.5" FontWeight="Medium" />
-                                    <TextBlock Text="Automatically remove ServerPicker+-owned firewall rules when exiting cleanly." FontSize="11.5" TextWrapping="Wrap" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                    <TextBlock Text="Automatically remove ServerPicker+-owned firewall rules when exiting cleanly." FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                                 </StackPanel>
                                 <ToggleSwitch Grid.Column="1" IsChecked="{Binding UnblockOnExit}" OnContent="" OffContent="" />
                             </Grid>
 
-                            <Separator Background="#222222" Height="1" />
+                            <Separator Background="{DynamicResource OledDividerBrush}" Height="1" />
 
                             <Grid ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,18,0">
                                     <TextBlock Text="Warn Before Exiting with Active Blocks" FontSize="13.5" FontWeight="Medium" />
-                                    <TextBlock Text="Prompt before exiting if any ServerPicker+-owned firewall blocks remain active." FontSize="11.5" TextWrapping="Wrap" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                    <TextBlock Text="Prompt before exiting if any ServerPicker+-owned firewall blocks remain active." FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                                 </StackPanel>
                                 <ToggleSwitch Grid.Column="1" IsChecked="{Binding WarnBeforeExitWithBlockedServers}" OnContent="" OffContent="" />
                             </Grid>
 
-                            <Separator Background="#222222" Height="1" />
+                            <Separator Background="{DynamicResource OledDividerBrush}" Height="1" />
 
                             <Grid ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,18,0">
                                     <TextBlock Text="Remember Last Game" FontSize="13.5" FontWeight="Medium" />
-                                    <TextBlock Text="Skip the game picker on startup and reopen your most recently selected game." FontSize="11.5" TextWrapping="Wrap" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                    <TextBlock Text="Skip the game picker on startup and reopen your most recently selected game." FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                                 </StackPanel>
                                 <ToggleSwitch Grid.Column="1" IsChecked="{Binding RememberLastGame}" OnContent="" OffContent="" />
                             </Grid>
 
-                            <Separator Background="#222222" Height="1" />
+                            <Separator Background="{DynamicResource OledDividerBrush}" Height="1" />
 
                             <Grid ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,18,0">
                                     <TextBlock Text="Restore Last Preset on Startup" FontSize="13.5" FontWeight="Medium" />
-                                    <TextBlock Text="Startup-only: reapplies the last active preset for the remembered game when launching. Switching games mid-session never modifies firewall rules." FontSize="11.5" TextWrapping="Wrap" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                    <TextBlock Text="Startup-only: reapplies the last active preset for the remembered game when launching. Switching games mid-session never modifies firewall rules." FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                                 </StackPanel>
                                 <ToggleSwitch Grid.Column="1" IsChecked="{Binding RestoreLastPresetOnStartup}" OnContent="" OffContent="" />
                             </Grid>
 
-                            <Separator Background="#222222" Height="1" />
+                            <Separator Background="{DynamicResource OledDividerBrush}" Height="1" />
 
                             <Grid ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,18,0">
                                     <TextBlock Text="Language" FontSize="13.5" FontWeight="Medium" />
-                                    <TextBlock Text="English (complete). Other languages apply existing community translations with automatic English fallback for new views." FontSize="11.5" TextWrapping="Wrap" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                    <TextBlock Text="English (complete). Other languages apply existing community translations with automatic English fallback for new views." FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                                 </StackPanel>
                                 <ComboBox Grid.Column="1" Classes="oled-combo" Width="190" ItemsSource="{Binding LanguageOptions}" SelectedItem="{Binding SelectedLanguage}" />
                             </Grid>
 
-                            <Separator Background="#222222" Height="1" />
+                            <Separator Background="{DynamicResource OledDividerBrush}" Height="1" />
 
                             <Grid ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,18,0">
                                     <TextBlock Text="Check for Updates on Startup" FontSize="13.5" FontWeight="Medium" />
-                                    <TextBlock Text="Checks fahim-dskun/serverpicker-plus releases safely without blocking startup." FontSize="11.5" TextWrapping="Wrap" Foreground="{StaticResource OledTextSecondaryBrush}" />
-                                    <TextBlock Text="{Binding VersionCheckStatusMessage}" FontSize="11.5" Foreground="{StaticResource OledTextPrimaryBrush}" IsVisible="{Binding VersionCheckStatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                    <TextBlock Text="Checks fahim-dskun/serverpicker-plus releases safely without blocking startup." FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource OledTextSecondaryBrush}" />
+                                    <TextBlock Text="{Binding VersionCheckStatusMessage}" FontSize="11.5" Foreground="{DynamicResource OledTextPrimaryBrush}" IsVisible="{Binding VersionCheckStatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
                                 </StackPanel>
                                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                                     <Button Classes="oled-btn" Content="Check Now" Command="{Binding CheckUpdatesNowCommand}" />
@@ -192,39 +192,39 @@
                 <StackPanel IsVisible="{Binding IsAppearanceSettingsVisible}" Spacing="16">
                     <TextBlock Text="Appearance" FontSize="20" FontWeight="SemiBold" />
 
-                    <Border Background="{StaticResource OledCardBrush}" BorderBrush="{StaticResource OledBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="18">
+                    <Border Background="{DynamicResource OledCardBrush}" BorderBrush="{DynamicResource OledBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="18">
                         <StackPanel Spacing="14">
                             <StackPanel Spacing="2">
                                 <TextBlock Text="True OLED Dark Identity" FontSize="13.5" FontWeight="Medium" />
-                                <TextBlock Text="Pure #000000 OLED canvas with monochromatic silver/white highlights and semantic status indicators." FontSize="11.5" TextWrapping="Wrap" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                <TextBlock Text="Pure #000000 OLED canvas with monochromatic silver/white highlights and semantic status indicators." FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                             </StackPanel>
 
-                            <Separator Background="#222222" Height="1" />
+                            <Separator Background="{DynamicResource OledDividerBrush}" Height="1" />
 
                             <Grid ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,18,0">
                                     <TextBlock Text="Server List Density" FontSize="13.5" FontWeight="Medium" />
-                                    <TextBlock Text="Switch between Comfortable spacing and Compact dense rows for large server pools." FontSize="11.5" TextWrapping="Wrap" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                    <TextBlock Text="Switch between Comfortable spacing and Compact dense rows for large server pools." FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                                 </StackPanel>
                                 <ComboBox Grid.Column="1" Classes="oled-combo" Width="156" ItemsSource="{Binding ListDensityOptions}" SelectedItem="{Binding SelectedListDensity}" />
                             </Grid>
 
-                            <Separator Background="#222222" Height="1" />
+                            <Separator Background="{DynamicResource OledDividerBrush}" Height="1" />
 
                             <Grid ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,18,0">
                                     <TextBlock Text="Cursor-Responsive Spotlight Glow" FontSize="13.5" FontWeight="Medium" />
-                                    <TextBlock Text="Localized silver perimeter highlight following pointer position on cards and server rows." FontSize="11.5" TextWrapping="Wrap" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                    <TextBlock Text="Localized silver perimeter highlight following pointer position on cards and server rows." FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                                 </StackPanel>
                                 <ToggleSwitch Grid.Column="1" IsChecked="{Binding GlowEffectsEnabled}" OnContent="" OffContent="" />
                             </Grid>
 
-                            <Separator Background="#222222" Height="1" />
+                            <Separator Background="{DynamicResource OledDividerBrush}" Height="1" />
 
                             <Grid ColumnDefinitions="*,180,46">
                                 <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,18,0">
                                     <TextBlock Text="Glow Intensity" FontSize="13.5" FontWeight="Medium" />
-                                    <TextBlock Text="Adjust brightness of spotlight border lighting and selected rims." FontSize="11.5" TextWrapping="Wrap" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                    <TextBlock Text="Adjust brightness of spotlight border lighting and selected rims." FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                                 </StackPanel>
                                 <Slider Grid.Column="1" Minimum="0.1" Maximum="1.0" Value="{Binding GlowIntensity}" VerticalAlignment="Center" />
                                 <TextBlock Grid.Column="2"
@@ -233,45 +233,45 @@
                                            FontWeight="SemiBold"
                                            HorizontalAlignment="Right"
                                            VerticalAlignment="Center"
-                                           Foreground="{StaticResource OledTextPrimaryBrush}" />
+                                           Foreground="{DynamicResource OledTextPrimaryBrush}" />
                             </Grid>
 
-                            <Separator Background="#222222" Height="1" />
+                            <Separator Background="{DynamicResource OledDividerBrush}" Height="1" />
 
                             <Grid ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,18,0">
                                     <TextBlock Text="Game-Specific Hover Lighting (Optional)" FontSize="13.5" FontWeight="Medium" />
-                                    <TextBlock Text="Disabled by default. Keeps dashboard monochromatic while tinting active game spotlight." FontSize="11.5" TextWrapping="Wrap" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                    <TextBlock Text="Disabled by default. Keeps dashboard monochromatic while tinting active game spotlight." FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                                 </StackPanel>
                                 <ToggleSwitch Grid.Column="1" IsChecked="{Binding GameAccentLightingEnabled}" OnContent="" OffContent="" />
                             </Grid>
 
-                            <Separator Background="#222222" Height="1" />
+                            <Separator Background="{DynamicResource OledDividerBrush}" Height="1" />
 
                             <Grid ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,18,0">
                                     <TextBlock Text="Smooth Transitions &amp; Animations" FontSize="13.5" FontWeight="Medium" />
-                                    <TextBlock Text="Fade hover lighting smoothly on pointer enter and leave." FontSize="11.5" TextWrapping="Wrap" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                    <TextBlock Text="Fade hover lighting smoothly on pointer enter and leave." FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                                 </StackPanel>
                                 <ToggleSwitch Grid.Column="1" IsChecked="{Binding AnimationsEnabled}" OnContent="" OffContent="" />
                             </Grid>
 
-                            <Separator Background="#222222" Height="1" />
+                            <Separator Background="{DynamicResource OledDividerBrush}" Height="1" />
 
                             <Grid ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,18,0">
                                     <TextBlock Text="Reduced Motion" FontSize="13.5" FontWeight="Medium" />
-                                    <TextBlock Text="Snap hover and selection transitions immediately for motion sensitivity." FontSize="11.5" TextWrapping="Wrap" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                    <TextBlock Text="Snap hover and selection transitions immediately for motion sensitivity." FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                                 </StackPanel>
                                 <ToggleSwitch Grid.Column="1" IsChecked="{Binding ReducedMotion}" OnContent="" OffContent="" />
                             </Grid>
 
-                            <Separator Background="#222222" Height="1" />
+                            <Separator Background="{DynamicResource OledDividerBrush}" Height="1" />
 
                             <Grid ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,18,0">
                                     <TextBlock Text="Rendering Pipeline (Restart Required)" FontSize="13.5" FontWeight="Medium" />
-                                    <TextBlock Text="Choose Software (CPU) or GPU backend for Avalonia rendering." FontSize="11.5" TextWrapping="Wrap" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                    <TextBlock Text="Choose Software (CPU) or GPU backend for Avalonia rendering." FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                                 </StackPanel>
                                 <ComboBox Grid.Column="1" Classes="oled-combo" Width="176" ItemsSource="{Binding RenderModeOptions}" SelectedItem="{Binding SelectedRenderMode}" />
                             </Grid>
@@ -283,22 +283,22 @@
                 <StackPanel IsVisible="{Binding IsAudioSettingsVisible}" Spacing="16">
                     <TextBlock Text="Tactile Audio" FontSize="20" FontWeight="SemiBold" />
 
-                    <Border Background="{StaticResource OledCardBrush}" BorderBrush="{StaticResource OledBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="18">
+                    <Border Background="{DynamicResource OledCardBrush}" BorderBrush="{DynamicResource OledBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="18">
                         <StackPanel Spacing="14">
                             <Grid ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,18,0">
                                     <TextBlock Text="Enable Interface Sounds" FontSize="13.5" FontWeight="Medium" />
-                                    <TextBlock Text="Quiet synthesized tactile feedback on clicks, selection ticks, confirmations, and errors. Hovering never plays sounds." FontSize="11.5" TextWrapping="Wrap" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                    <TextBlock Text="Quiet synthesized tactile feedback on clicks, selection ticks, confirmations, and errors. Hovering never plays sounds." FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                                 </StackPanel>
                                 <ToggleSwitch Grid.Column="1" IsChecked="{Binding AudioFeedbackEnabled}" OnContent="" OffContent="" />
                             </Grid>
 
-                            <Separator Background="#222222" Height="1" />
+                            <Separator Background="{DynamicResource OledDividerBrush}" Height="1" />
 
                             <Grid ColumnDefinitions="*,180,46,Auto">
                                 <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,18,0">
                                     <TextBlock Text="Audio Volume" FontSize="13.5" FontWeight="Medium" />
-                                    <TextBlock Text="Default 30%. Adjusts in-app playback gain without changing your OS master volume." FontSize="11.5" TextWrapping="Wrap" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                    <TextBlock Text="Default 30%. Adjusts in-app playback gain without changing your OS master volume." FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                                 </StackPanel>
                                 <Slider Grid.Column="1" Minimum="0.0" Maximum="1.0" Value="{Binding AudioVolume}" VerticalAlignment="Center" />
                                 <TextBlock Grid.Column="2"
@@ -308,11 +308,11 @@
                                            HorizontalAlignment="Right"
                                            VerticalAlignment="Center"
                                            Margin="0,0,12,0"
-                                           Foreground="{StaticResource OledTextPrimaryBrush}" />
+                                           Foreground="{DynamicResource OledTextPrimaryBrush}" />
                                 <Button Grid.Column="3" Classes="oled-btn" Content="Preview Sound" Command="{Binding PreviewAudioCommand}" />
                             </Grid>
 
-                            <Separator Background="#222222" Height="1" />
+                            <Separator Background="{DynamicResource OledDividerBrush}" Height="1" />
 
                             <Grid ColumnDefinitions="*,Auto">
                                 <TextBlock Grid.Column="0"
@@ -321,7 +321,7 @@
                                            VerticalAlignment="Center"
                                            TextWrapping="Wrap"
                                            Margin="0,0,12,0"
-                                           Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                           Foreground="{DynamicResource OledTextSecondaryBrush}" />
                                 <Button Grid.Column="1"
                                         Classes="oled-btn"
                                         Content="Restore Defaults (30%)"
@@ -336,7 +336,7 @@
                     <Grid ColumnDefinitions="*,Auto">
                         <StackPanel Grid.Column="0" Spacing="2">
                             <TextBlock Text="Network Diagnostics &amp; Repair" FontSize="20" FontWeight="SemiBold" />
-                            <TextBlock Text="{Binding DiagnosticsTimestampText}" FontSize="12" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                            <TextBlock Text="{Binding DiagnosticsTimestampText}" FontSize="12" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                         </StackPanel>
                         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                             <Button Classes="oled-btn" Content="Export Report" Command="{Binding ExportDiagnosticsReportCommand}" />
@@ -347,8 +347,8 @@
                     <ItemsControl ItemsSource="{Binding DiagnosticChecks}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="net:DiagnosticCheckItem">
-                                <Border Background="{StaticResource OledCardBrush}"
-                                        BorderBrush="{StaticResource OledBorderBrush}"
+                                <Border Background="{DynamicResource OledCardBrush}"
+                                        BorderBrush="{DynamicResource OledBorderBrush}"
                                         BorderThickness="1"
                                         CornerRadius="8"
                                         Margin="0,0,0,7"
@@ -356,7 +356,7 @@
                                     <Grid ColumnDefinitions="*,Auto">
                                         <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,14,0">
                                             <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" />
-                                            <TextBlock Text="{Binding Detail}" FontSize="11.5" Foreground="{StaticResource OledTextSecondaryBrush}" TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding Detail}" FontSize="11.5" Foreground="{DynamicResource OledTextSecondaryBrush}" TextWrapping="Wrap" />
                                         </StackPanel>
                                         <TextBlock Grid.Column="1"
                                                    Text="{Binding StatusText}"
@@ -371,27 +371,27 @@
                     </ItemsControl>
 
                     <Border IsVisible="{Binding DetectedConflicts.Count}"
-                            Background="#16FBBF24"
-                            BorderBrush="#44FBBF24"
+                            Background="{DynamicResource SemanticAmberTintBrush}"
+                            BorderBrush="{DynamicResource SemanticAmberBorderBrush}"
                             BorderThickness="1"
                             CornerRadius="8"
                             Padding="14">
                         <StackPanel Spacing="6">
-                            <TextBlock Text="Potential Network / Policy Conflicts (Read-Only)" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource SemanticAmberBrush}" />
+                            <TextBlock Text="Potential Network / Policy Conflicts (Read-Only)" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource SemanticAmberBrush}" />
                             <ItemsControl ItemsSource="{Binding DetectedConflicts}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding}" FontSize="12" Foreground="{StaticResource OledTextPrimaryBrush}" TextWrapping="Wrap" Margin="0,2" />
+                                        <TextBlock Text="{Binding}" FontSize="12" Foreground="{DynamicResource OledTextPrimaryBrush}" TextWrapping="Wrap" Margin="0,2" />
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
                         </StackPanel>
                     </Border>
 
-                    <Border Background="{StaticResource OledCardBrush}" BorderBrush="{StaticResource OledBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
+                    <Border Background="{DynamicResource OledCardBrush}" BorderBrush="{DynamicResource OledBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
                         <StackPanel Spacing="12">
                             <TextBlock Text="Safe Network Repair &amp; OS Tools" FontSize="14" FontWeight="SemiBold" />
-                            <TextBlock Text="Actions below affect only DNS cache, ServerPicker+-managed rules, or open official operating system utilities." FontSize="11.5" Foreground="{StaticResource OledTextSecondaryBrush}" TextWrapping="Wrap" />
+                            <TextBlock Text="Actions below affect only DNS cache, ServerPicker+-managed rules, or open official operating system utilities." FontSize="11.5" Foreground="{DynamicResource OledTextSecondaryBrush}" TextWrapping="Wrap" />
 
                             <WrapPanel Orientation="Horizontal">
                                 <Button Classes="oled-btn" Margin="0,0,8,8" Content="Flush DNS Cache" Command="{Binding FlushDnsCacheCommand}" />
@@ -403,15 +403,15 @@
                             <TextBlock Text="{Binding NetworkRepairStatusMessage}"
                                        IsVisible="{Binding NetworkRepairStatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                                        FontSize="12"
-                                       Foreground="{StaticResource OledTextPrimaryBrush}"
+                                       Foreground="{DynamicResource OledTextPrimaryBrush}"
                                        TextWrapping="Wrap" />
 
-                            <Separator Background="#222222" Height="1" />
+                            <Separator Background="{DynamicResource OledDividerBrush}" Height="1" />
 
                             <Grid ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,14,0">
-                                    <TextBlock Text="Windows Full Network Reset (Official OS Interface)" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource SemanticAmberBrush}" />
-                                    <TextBlock Text="Opens Windows Network Reset settings. Reinstalls network adapters; requires restart and may remove VPN/custom adapter settings." FontSize="11.5" Foreground="{StaticResource OledTextSecondaryBrush}" TextWrapping="Wrap" />
+                                    <TextBlock Text="Windows Full Network Reset (Official OS Interface)" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource SemanticAmberBrush}" />
+                                    <TextBlock Text="Opens Windows Network Reset settings. Reinstalls network adapters; requires restart and may remove VPN/custom adapter settings." FontSize="11.5" Foreground="{DynamicResource OledTextSecondaryBrush}" TextWrapping="Wrap" />
                                 </StackPanel>
                                 <Button Grid.Column="1" Classes="oled-danger-btn" Content="Open Full Network Reset..." Command="{Binding RequestFullNetworkResetCommand}" VerticalAlignment="Center" />
                             </Grid>
@@ -426,20 +426,20 @@
                         <TextBlock Text="Undo verified ServerPicker+-managed firewall rules and restore selected application data cleanly. Unrelated firewall rules, VPNs, and system policies are never touched."
                                    FontSize="12"
                                    TextWrapping="Wrap"
-                                   Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                   Foreground="{DynamicResource OledTextSecondaryBrush}" />
                     </StackPanel>
 
-                    <Border Background="{StaticResource OledShellBrush}" BorderBrush="{StaticResource OledBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="14">
+                    <Border Background="{DynamicResource OledShellBrush}" BorderBrush="{DynamicResource OledBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="14">
                         <Grid ColumnDefinitions="*,Auto">
                             <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
-                                <TextBlock Text="Impact Preview" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource OledTextPrimaryBrush}" />
-                                <TextBlock Text="{Binding RecoveryPreviewSummary}" FontSize="12" Foreground="{StaticResource OledTextSecondaryBrush}" TextWrapping="Wrap" />
+                                <TextBlock Text="Impact Preview" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource OledTextPrimaryBrush}" />
+                                <TextBlock Text="{Binding RecoveryPreviewSummary}" FontSize="12" Foreground="{DynamicResource OledTextSecondaryBrush}" TextWrapping="Wrap" />
                             </StackPanel>
                             <Button Grid.Column="1" Classes="oled-btn" Content="Refresh" Command="{Binding RefreshRecoveryPreviewCommand}" VerticalAlignment="Center" />
                         </Grid>
                     </Border>
 
-                    <Border Background="{StaticResource OledCardBrush}" BorderBrush="{StaticResource OledBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
+                    <Border Background="{DynamicResource OledCardBrush}" BorderBrush="{DynamicResource OledBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
                         <StackPanel Spacing="8">
                             <CheckBox IsChecked="{Binding ResetRemoveFirewallRules}">
                                 <TextBlock Text="Remove all verified ServerPicker+-owned firewall rules across all games" TextWrapping="Wrap" />
@@ -466,8 +466,8 @@
                     </Border>
 
                     <Border IsVisible="{Binding HasResetOutcomes}"
-                            Background="{StaticResource OledCardBrush}"
-                            BorderBrush="{StaticResource OledBorderBrush}"
+                            Background="{DynamicResource OledCardBrush}"
+                            BorderBrush="{DynamicResource OledBorderBrush}"
                             BorderThickness="1"
                             CornerRadius="8"
                             Padding="16">
@@ -479,7 +479,7 @@
                                         <Grid ColumnDefinitions="190,110,*" Margin="0,3">
                                             <TextBlock Grid.Column="0" Text="{Binding CategoryName}" FontSize="12" FontWeight="Medium" />
                                             <TextBlock Grid.Column="1" Text="{Binding Status}" FontSize="12" FontWeight="SemiBold" Foreground="{Binding Status, Converter={StaticResource CleanupStatusBrushConverter}}" />
-                                            <TextBlock Grid.Column="2" Text="{Binding Detail}" FontSize="12" Foreground="{StaticResource OledTextSecondaryBrush}" TextWrapping="Wrap" />
+                                            <TextBlock Grid.Column="2" Text="{Binding Detail}" FontSize="12" Foreground="{DynamicResource OledTextSecondaryBrush}" TextWrapping="Wrap" />
                                         </Grid>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
@@ -488,8 +488,8 @@
                     </Border>
 
                     <!-- Local Session Activity History -->
-                    <Border Background="{StaticResource OledCardBrush}"
-                            BorderBrush="{StaticResource OledBorderBrush}"
+                    <Border Background="{DynamicResource OledCardBrush}"
+                            BorderBrush="{DynamicResource OledBorderBrush}"
                             BorderThickness="1"
                             CornerRadius="8"
                             Padding="16">
@@ -499,9 +499,9 @@
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate x:DataType="models:ActivityLogEntry">
                                         <Grid ColumnDefinitions="64,86,*" Margin="0,2">
-                                            <TextBlock Grid.Column="0" Text="{Binding TimeDisplay}" FontSize="11.5" Foreground="{StaticResource OledTextMutedBrush}" />
-                                            <TextBlock Grid.Column="1" Text="{Binding Category}" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource OledTextSecondaryBrush}" />
-                                            <TextBlock Grid.Column="2" Text="{Binding Message}" FontSize="11.5" Foreground="{StaticResource OledTextPrimaryBrush}" TextWrapping="Wrap" />
+                                            <TextBlock Grid.Column="0" Text="{Binding TimeDisplay}" FontSize="11.5" Foreground="{DynamicResource OledTextMutedBrush}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Category}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource OledTextSecondaryBrush}" />
+                                            <TextBlock Grid.Column="2" Text="{Binding Message}" FontSize="11.5" Foreground="{DynamicResource OledTextPrimaryBrush}" TextWrapping="Wrap" />
                                         </Grid>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
@@ -514,7 +514,7 @@
                 <StackPanel IsVisible="{Binding IsAboutSettingsVisible}" Spacing="16">
                     <TextBlock Text="About ServerPicker+" FontSize="20" FontWeight="SemiBold" />
 
-                    <Border Background="{StaticResource OledCardBrush}" BorderBrush="{StaticResource OledBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="20">
+                    <Border Background="{DynamicResource OledCardBrush}" BorderBrush="{DynamicResource OledBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="20">
                         <StackPanel Spacing="14">
                             <Grid ColumnDefinitions="Auto,*">
                                 <Image Grid.Column="0"
@@ -525,16 +525,16 @@
                                        VerticalAlignment="Top" />
                                 <StackPanel Grid.Column="1" Spacing="4" Margin="16,0,0,0" VerticalAlignment="Center">
                                     <TextBlock Text="ServerPicker+" FontSize="19" FontWeight="SemiBold" />
-                                    <TextBlock FontSize="12.5" Foreground="{StaticResource OledTextSecondaryBrush}" TextWrapping="Wrap">
+                                    <TextBlock FontSize="12.5" Foreground="{DynamicResource OledTextSecondaryBrush}" TextWrapping="Wrap">
                                         <Run Text="Version " />
-                                        <Run Text="{Binding AppVersion}" FontWeight="SemiBold" Foreground="#F5F5F5" />
+                                        <Run Text="{Binding AppVersion}" FontWeight="SemiBold" Foreground="{DynamicResource OledTextPrimaryBrush}" />
                                         <Run Text=" · Maintained by " />
-                                        <Run Text="{x:Static constants:AppMetadata.Maintainer}" FontWeight="SemiBold" Foreground="#F5F5F5" />
+                                        <Run Text="{x:Static constants:AppMetadata.Maintainer}" FontWeight="SemiBold" Foreground="{DynamicResource OledTextPrimaryBrush}" />
                                     </TextBlock>
                                     <TextBlock Text="Modified fork based on Server Picker X by FN-FAL113. Licensed under GNU General Public License v3.0 (GPL-3.0)."
                                                FontSize="12"
                                                TextWrapping="Wrap"
-                                               Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                               Foreground="{DynamicResource OledTextSecondaryBrush}" />
                                 </StackPanel>
                             </Grid>
 
@@ -545,12 +545,12 @@
                                 <Button Classes="oled-btn" Margin="0,0,8,8" Content="Check for Updates" Command="{Binding CheckUpdatesNowCommand}" />
                             </WrapPanel>
 
-                            <Separator Background="#222222" Height="1" />
+                            <Separator Background="{DynamicResource OledDividerBrush}" Height="1" />
 
                             <StackPanel Spacing="4">
                                 <TextBlock Text="Third-Party Dependencies &amp; Asset Notices" FontSize="13" FontWeight="SemiBold" />
-                                <TextBlock Text="• Avalonia UI, CommunityToolkit.Mvvm, Microsoft.Extensions.DependencyInjection, MessageBox.Avalonia, Inter font." FontSize="11.5" Foreground="{StaticResource OledTextSecondaryBrush}" TextWrapping="Wrap" />
-                                <TextBlock Text="• Valve Steam Datagram Relay endpoints and country flag assets derived from Server Picker X; game icons in Assets/games are custom AI-generated, game-inspired assets without game publisher affiliation." FontSize="11.5" Foreground="{StaticResource OledTextSecondaryBrush}" TextWrapping="Wrap" />
+                                <TextBlock Text="• Avalonia UI, CommunityToolkit.Mvvm, Microsoft.Extensions.DependencyInjection, MessageBox.Avalonia, Inter font." FontSize="11.5" Foreground="{DynamicResource OledTextSecondaryBrush}" TextWrapping="Wrap" />
+                                <TextBlock Text="• Valve Steam Datagram Relay endpoints and country flag assets derived from Server Picker X; game icons in Assets/games are custom AI-generated, game-inspired assets without game publisher affiliation." FontSize="11.5" Foreground="{DynamicResource OledTextSecondaryBrush}" TextWrapping="Wrap" />
                             </StackPanel>
                         </StackPanel>
                     </Border>

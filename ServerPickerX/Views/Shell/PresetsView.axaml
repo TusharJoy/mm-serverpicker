@@ -11,8 +11,8 @@
     <Grid RowDefinitions="Auto,*">
         <!-- Header -->
         <Border Grid.Row="0"
-                Background="{StaticResource OledShellBrush}"
-                BorderBrush="{StaticResource OledBorderBrush}"
+                Background="{DynamicResource OledShellBrush}"
+                BorderBrush="{DynamicResource OledBorderBrush}"
                 BorderThickness="0,0,0,1"
                 Padding="20,14">
             <Grid ColumnDefinitions="*,Auto">
@@ -20,10 +20,10 @@
                     <TextBlock Text="Presets"
                                FontSize="18"
                                FontWeight="SemiBold"
-                               Foreground="{StaticResource OledTextPrimaryBrush}" />
-                    <TextBlock FontSize="12" Foreground="{StaticResource OledTextSecondaryBrush}">
+                               Foreground="{DynamicResource OledTextPrimaryBrush}" />
+                    <TextBlock FontSize="12" Foreground="{DynamicResource OledTextSecondaryBrush}">
                         <Run Text="Saved server configurations for " />
-                        <Run Text="{Binding ActiveGameDisplayName}" FontWeight="SemiBold" Foreground="#F5F5F5" />
+                        <Run Text="{Binding ActiveGameDisplayName}" FontWeight="SemiBold" Foreground="{DynamicResource OledTextPrimaryBrush}" />
                     </TextBlock>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
@@ -38,8 +38,8 @@
         <Grid Grid.Row="1" ColumnDefinitions="330,*">
             <!-- Left Preset List -->
             <Border Grid.Column="0"
-                    Background="{StaticResource OledShellBrush}"
-                    BorderBrush="{StaticResource OledBorderBrush}"
+                    Background="{DynamicResource OledShellBrush}"
+                    BorderBrush="{DynamicResource OledBorderBrush}"
                     BorderThickness="0,0,1,0"
                     Padding="14">
                 <Grid RowDefinitions="Auto,*">
@@ -82,22 +82,22 @@
                                             <TextBlock Text="{Binding Name}"
                                                        FontSize="13.5"
                                                        FontWeight="SemiBold"
-                                                       Foreground="{StaticResource OledTextPrimaryBrush}"
+                                                       Foreground="{DynamicResource OledTextPrimaryBrush}"
                                                        TextTrimming="CharacterEllipsis" />
                                             <StackPanel Orientation="Horizontal" Spacing="8">
-                                                <TextBlock FontSize="11" Foreground="{StaticResource OledTextSecondaryBrush}">
+                                                <TextBlock FontSize="11" Foreground="{DynamicResource OledTextSecondaryBrush}">
                                                     <Run Text="{Binding BlockedServerKeys.Count}" />
                                                     <Run Text=" blocked" />
                                                 </TextBlock>
-                                                <TextBlock Text="·" FontSize="11" Foreground="{StaticResource OledTextMutedBrush}" />
+                                                <TextBlock Text="·" FontSize="11" Foreground="{DynamicResource OledTextMutedBrush}" />
                                                 <TextBlock FontSize="11"
                                                            Text="Clustered"
                                                            IsVisible="{Binding IsClustered}"
-                                                           Foreground="{StaticResource OledTextMutedBrush}" />
+                                                           Foreground="{DynamicResource OledTextMutedBrush}" />
                                                 <TextBlock FontSize="11"
                                                            Text="Individual"
                                                            IsVisible="{Binding !IsClustered}"
-                                                           Foreground="{StaticResource OledTextMutedBrush}" />
+                                                           Foreground="{DynamicResource OledTextMutedBrush}" />
                                             </StackPanel>
                                         </StackPanel>
                                     </controls:SpotlightBorder>
@@ -109,7 +109,7 @@
             </Border>
 
             <!-- Right Inspector -->
-            <Border Grid.Column="1" Background="{StaticResource OledCanvasBrush}" Padding="20">
+            <Border Grid.Column="1" Background="{DynamicResource OledCanvasBrush}" Padding="20">
                 <Panel>
                 <StackPanel IsVisible="{Binding !HasSelectedPreset}"
                             VerticalAlignment="Center"
@@ -118,11 +118,11 @@
                     <TextBlock Text="Select or create a preset"
                                FontSize="15"
                                FontWeight="SemiBold"
-                               Foreground="{StaticResource OledTextPrimaryBrush}"
+                               Foreground="{DynamicResource OledTextPrimaryBrush}"
                                HorizontalAlignment="Center" />
                     <TextBlock Text="Choose servers on the Servers tab and click Save as Preset, or select a preset on the left."
                                FontSize="12.5"
-                               Foreground="{StaticResource OledTextMutedBrush}"
+                               Foreground="{DynamicResource OledTextMutedBrush}"
                                HorizontalAlignment="Center" />
                 </StackPanel>
 
@@ -133,18 +133,18 @@
                                        FontSize="17"
                                        FontWeight="SemiBold"
                                        TextTrimming="CharacterEllipsis"
-                                       Foreground="{StaticResource OledTextPrimaryBrush}" />
+                                       Foreground="{DynamicResource OledTextPrimaryBrush}" />
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <TextBlock FontSize="11.5"
                                            TextTrimming="CharacterEllipsis"
-                                           Foreground="{StaticResource OledTextSecondaryBrush}"
+                                           Foreground="{DynamicResource OledTextSecondaryBrush}"
                                            VerticalAlignment="Center">
                                     <Run Text="Modified " />
                                     <Run Text="{Binding SelectedPresetItem.LastModifiedUtc, StringFormat='{}{0:yyyy-MM-dd HH:mm} UTC'}" />
                                 </TextBlock>
                                 <Border IsVisible="{Binding HasUnsavedPresetEdits}"
-                                        Background="#1AFBBF24"
-                                        BorderBrush="#55FBBF24"
+                                        Background="{DynamicResource SemanticAmberTintBrush}"
+                                        BorderBrush="{DynamicResource SemanticAmberBorderBrush}"
                                         BorderThickness="1"
                                         CornerRadius="999"
                                         Padding="8,1"
@@ -152,7 +152,7 @@
                                     <TextBlock Text="Unsaved changes"
                                                FontSize="10.5"
                                                FontWeight="SemiBold"
-                                               Foreground="{StaticResource SemanticAmberBrush}" />
+                                               Foreground="{DynamicResource SemanticAmberBrush}" />
                                 </Border>
                             </StackPanel>
                         </StackPanel>
@@ -165,8 +165,8 @@
                     </Grid>
 
                     <Border Grid.Row="1"
-                            Background="{StaticResource OledCardBrush}"
-                            BorderBrush="{StaticResource OledBorderBrush}"
+                            Background="{DynamicResource OledCardBrush}"
+                            BorderBrush="{DynamicResource OledBorderBrush}"
                             BorderThickness="1"
                             CornerRadius="8"
                             Padding="12">
@@ -174,14 +174,14 @@
                             <TextBlock Grid.Row="0"
                                        Text="Check servers that should be BLOCKED when this preset is applied:"
                                        FontSize="12"
-                                       Foreground="{StaticResource OledTextSecondaryBrush}"
+                                       Foreground="{DynamicResource OledTextSecondaryBrush}"
                                        Margin="0,0,0,10" />
                             <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
                                 <ItemsControl ItemsSource="{Binding EditingPresetServers}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate x:DataType="models:PresetServerModel">
-                                            <Border Background="#141414"
-                                                    BorderBrush="#222222"
+                                            <Border Background="{DynamicResource OledPopupBrush}"
+                                                    BorderBrush="{DynamicResource OledDividerBrush}"
                                                     BorderThickness="1"
                                                     CornerRadius="6"
                                                     Margin="0,0,0,5"
@@ -194,12 +194,12 @@
                                                                Text="{Binding Description}"
                                                                VerticalAlignment="Center"
                                                                FontSize="12.5"
-                                                               Foreground="{StaticResource OledTextPrimaryBrush}" />
+                                                               Foreground="{DynamicResource OledTextPrimaryBrush}" />
                                                     <TextBlock Grid.Column="2"
                                                                Text="{Binding Name}"
                                                                VerticalAlignment="Center"
                                                                FontSize="11"
-                                                               Foreground="{StaticResource OledTextMutedBrush}" />
+                                                               Foreground="{DynamicResource OledTextMutedBrush}" />
                                                 </Grid>
                                             </Border>
                                         </DataTemplate>

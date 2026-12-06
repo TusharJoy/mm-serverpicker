@@ -15,7 +15,7 @@
         MinWidth="680"
         MinHeight="520"
         Icon="/Assets/branding/app-icon.ico"
-        Background="#000000"
+        Background="{DynamicResource OledCanvasBrush}"
         WindowDecorations="BorderOnly"
         ExtendClientAreaToDecorationsHint="True"
         ExtendClientAreaTitleBarHeightHint="-1"
@@ -26,15 +26,16 @@
         <converters:ToastSeverityBrushConverter x:Key="ToastSeverityBrushConverter" />
     </Window.Resources>
 
-    <Border Background="{StaticResource OledCanvasBrush}"
-            BorderBrush="{StaticResource OledBorderBrush}"
+    <Border x:Name="RootBorder"
+            Background="{DynamicResource OledCanvasBrush}"
+            BorderBrush="{DynamicResource OledBorderBrush}"
             BorderThickness="1">
         <Panel>
             <Grid RowDefinitions="38,Auto,*">
                 <!-- 1. Custom Minimalist OLED Title Bar -->
                 <Grid Grid.Row="0"
                       x:Name="TitleBar"
-                      Background="{StaticResource OledShellBrush}"
+                      Background="{DynamicResource OledSidebarBrush}"
                       ColumnDefinitions="Auto,*,Auto"
                       PointerPressed="TitleBar_PointerPressed">
                     <StackPanel x:Name="TitleContent" Grid.Column="0" Orientation="Horizontal" Spacing="9" Margin="14,0,0,0" VerticalAlignment="Center">
@@ -46,11 +47,11 @@
                         <TextBlock Text="ServerPicker+"
                                    FontSize="13.5"
                                    FontWeight="SemiBold"
-                                   Foreground="{StaticResource OledTextPrimaryBrush}"
+                                   Foreground="{DynamicResource OledTextPrimaryBrush}"
                                    VerticalAlignment="Center" />
                         <Border IsVisible="{Binding IsPreviewMode}"
-                                Background="#1AFBBF24"
-                                BorderBrush="#55FBBF24"
+                                Background="{DynamicResource SemanticAmberTintBrush}"
+                                BorderBrush="{DynamicResource SemanticAmberBorderBrush}"
                                 BorderThickness="1"
                                 CornerRadius="999"
                                 Padding="8,2"
@@ -58,11 +59,11 @@
                             <TextBlock Text="PREVIEW MODE · SIMULATED"
                                        FontSize="10"
                                        FontWeight="SemiBold"
-                                       Foreground="{StaticResource SemanticAmberBrush}" />
+                                       Foreground="{DynamicResource SemanticAmberBrush}" />
                         </Border>
                         <Border IsVisible="{Binding !IsPreviewMode}"
-                                Background="#151515"
-                                BorderBrush="#262626"
+                                Background="{DynamicResource OledPopupBrush}"
+                                BorderBrush="{DynamicResource OledBorderBrush}"
                                 BorderThickness="1"
                                 CornerRadius="999"
                                 Padding="8,2"
@@ -70,21 +71,21 @@
                             <TextBlock Text="{Binding PermissionBadgeText}"
                                        FontSize="10"
                                        FontWeight="Medium"
-                                       Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                       Foreground="{DynamicResource OledTextSecondaryBrush}" />
                         </Border>
                     </StackPanel>
 
                     <Border Grid.Column="0" Grid.ColumnSpan="3"
                             VerticalAlignment="Bottom"
                             Height="1"
-                            Background="{StaticResource OledBorderBrush}"
+                            Background="{DynamicResource OledBorderBrush}"
                             IsHitTestVisible="False" />
 
                     <ProgressBar Grid.Column="0" Grid.ColumnSpan="3"
                                  VerticalAlignment="Top"
                                  Height="2"
                                  IsIndeterminate="True"
-                                 Foreground="#E5E5E5"
+                                 Foreground="{DynamicResource OledTextPrimaryBrush}"
                                  IsVisible="{Binding IsBusyOperation}" />
 
                     <StackPanel x:Name="WindowButtons" Grid.Column="2" Orientation="Horizontal" Spacing="2" Margin="0,0,6,0" VerticalAlignment="Center">
@@ -103,8 +104,8 @@
                 <!-- 2. Contextual Leftover / Legacy Rules Banner (Auto-collapses cleanly when hidden) -->
                 <Border Grid.Row="1"
                         IsVisible="{Binding HasStartupRuleWarning}"
-                        Background="#12FBBF24"
-                        BorderBrush="#3DFBBF24"
+                        Background="{DynamicResource SemanticAmberTintBrush}"
+                        BorderBrush="{DynamicResource SemanticAmberBorderBrush}"
                         BorderThickness="0,0,0,1"
                         Padding="16,7">
                     <Grid ColumnDefinitions="Auto,*,Auto">
@@ -112,12 +113,12 @@
                                   Data="{StaticResource IconShieldAlert}"
                                   Width="15" Height="15"
                                   Margin="0,0,10,0"
-                                  Foreground="{StaticResource SemanticAmberBrush}"
+                                  Foreground="{DynamicResource SemanticAmberBrush}"
                                   VerticalAlignment="Center" />
                         <TextBlock Grid.Column="1"
                                    Text="{Binding StartupRuleWarningMessage}"
                                    FontSize="12"
-                                   Foreground="{StaticResource SemanticAmberBrush}"
+                                   Foreground="{DynamicResource SemanticAmberBrush}"
                                    VerticalAlignment="Center"
                                    TextWrapping="Wrap" />
                         <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" Margin="12,0,0,0">
@@ -129,15 +130,15 @@
                 </Border>
 
                 <!-- 3. Main Content Area -->
-                <Panel Grid.Row="2">
+                <Panel Grid.Row="2" Background="{DynamicResource OledCanvasBrush}">
                     <!-- Screen 1: Game Picker -->
                     <shell:GamePickerView IsVisible="{Binding IsGamePickerVisible}" />
 
                     <!-- Screen 2: Workspace Shell (Left Nav Rail + Active Section) -->
                     <Grid IsVisible="{Binding IsWorkspaceVisible}" ColumnDefinitions="188,*">
                         <Border Grid.Column="0"
-                                Background="{StaticResource OledShellBrush}"
-                                BorderBrush="{StaticResource OledBorderBrush}"
+                                Background="{DynamicResource OledSidebarBrush}"
+                                BorderBrush="{DynamicResource OledBorderBrush}"
                                 BorderThickness="0,0,1,0"
                                 Padding="12,16">
                             <Grid RowDefinitions="Auto,*,Auto">
@@ -147,13 +148,13 @@
                                                FontWeight="SemiBold"
                                                LetterSpacing="0.8"
                                                Margin="10,0,0,8"
-                                               Foreground="{StaticResource OledTextMutedBrush}" />
+                                               Foreground="{DynamicResource OledTextMutedBrush}" />
                                     <Button Classes="oled-nav-btn"
                                             Classes.active="{Binding IsServersTabVisible}"
                                             Command="{Binding NavigateToSectionCommand}"
                                             CommandParameter="{x:Static vm:ShellSection.Servers}">
                                         <StackPanel Orientation="Horizontal" Spacing="9">
-                                            <PathIcon Data="{StaticResource IconServers}" Width="14" Height="14" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                            <PathIcon Data="{StaticResource IconServers}" Width="14" Height="14" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                                             <TextBlock Text="Servers" VerticalAlignment="Center" />
                                         </StackPanel>
                                     </Button>
@@ -162,7 +163,7 @@
                                             Command="{Binding NavigateToSectionCommand}"
                                             CommandParameter="{x:Static vm:ShellSection.Presets}">
                                         <StackPanel Orientation="Horizontal" Spacing="9">
-                                            <PathIcon Data="{StaticResource IconPresets}" Width="14" Height="14" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                            <PathIcon Data="{StaticResource IconPresets}" Width="14" Height="14" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                                             <TextBlock Text="Presets" VerticalAlignment="Center" />
                                         </StackPanel>
                                     </Button>
@@ -171,17 +172,17 @@
                                             Command="{Binding NavigateToSectionCommand}"
                                             CommandParameter="{x:Static vm:ShellSection.Settings}">
                                         <StackPanel Orientation="Horizontal" Spacing="9">
-                                            <PathIcon Data="{StaticResource IconSettings}" Width="14" Height="14" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                            <PathIcon Data="{StaticResource IconSettings}" Width="14" Height="14" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                                             <TextBlock Text="Settings" VerticalAlignment="Center" />
                                         </StackPanel>
                                     </Button>
 
-                                    <Separator Background="#1F1F1F" Height="1" Margin="4,8" />
+                                    <Separator Background="{DynamicResource OledDividerBrush}" Height="1" Margin="4,8" />
 
                                     <Button Classes="oled-nav-btn"
                                             Command="{Binding SwitchGameCommand}">
                                         <StackPanel Orientation="Horizontal" Spacing="9">
-                                            <PathIcon Data="{StaticResource IconSwitchGame}" Width="14" Height="14" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                            <PathIcon Data="{StaticResource IconSwitchGame}" Width="14" Height="14" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                                             <TextBlock Text="Switch Game" VerticalAlignment="Center" />
                                         </StackPanel>
                                     </Button>
@@ -189,8 +190,8 @@
 
                                 <!-- Bottom Active Game & Consistent Rule Counter -->
                                 <Border Grid.Row="2"
-                                        Background="{StaticResource OledCardBrush}"
-                                        BorderBrush="{StaticResource OledBorderBrush}"
+                                        Background="{DynamicResource OledCardBrush}"
+                                        BorderBrush="{DynamicResource OledBorderBrush}"
                                         BorderThickness="1"
                                         CornerRadius="8"
                                         Padding="11,10">
@@ -202,13 +203,13 @@
                                                        FontWeight="SemiBold"
                                                        TextTrimming="CharacterEllipsis" />
                                         </StackPanel>
-                                        <TextBlock FontSize="11" Foreground="{StaticResource OledTextSecondaryBrush}">
+                                        <TextBlock FontSize="11" Foreground="{DynamicResource OledTextSecondaryBrush}">
                                             <Run Text="Active app rules: " />
-                                            <Run Text="{Binding TotalOwnedRulesAcrossAllGames}" Foreground="#F5F5F5" FontWeight="SemiBold" />
+                                            <Run Text="{Binding TotalOwnedRulesAcrossAllGames}" Foreground="{DynamicResource OledTextPrimaryBrush}" FontWeight="SemiBold" />
                                         </TextBlock>
                                         <TextBlock IsVisible="{Binding LegacyRulesAcrossSystem}"
                                                    FontSize="10.5"
-                                                   Foreground="{StaticResource SemanticAmberBrush}">
+                                                   Foreground="{DynamicResource SemanticAmberBrush}">
                                             <Run Text="Legacy rules: " />
                                             <Run Text="{Binding LegacyRulesAcrossSystem}" FontWeight="SemiBold" />
                                         </TextBlock>
@@ -217,7 +218,7 @@
                             </Grid>
                         </Border>
 
-                        <Panel Grid.Column="1" Background="{StaticResource OledCanvasBrush}">
+                        <Panel Grid.Column="1" Background="{DynamicResource OledCanvasBrush}">
                             <shell:ServersDashboardView IsVisible="{Binding IsServersTabVisible}" />
                             <shell:PresetsView IsVisible="{Binding IsPresetsTabVisible}" />
                             <shell:SettingsView IsVisible="{Binding IsSettingsTabVisible}" />
@@ -236,8 +237,8 @@
                     <DataTemplate x:DataType="models:ToastNotificationItem">
                         <Border Width="320"
                                 Margin="0,6,0,0"
-                                Background="#141414"
-                                BorderBrush="#2E2E2E"
+                                Background="{DynamicResource OledPopupBrush}"
+                                BorderBrush="{DynamicResource OledBorderBrush}"
                                 BorderThickness="1"
                                 CornerRadius="8"
                                 Padding="12,10">
@@ -246,8 +247,8 @@
                                         CornerRadius="2"
                                         Background="{Binding Severity, Converter={StaticResource ToastSeverityBrushConverter}}" />
                                 <StackPanel Grid.Column="1" Margin="10,0,8,0" Spacing="2">
-                                    <TextBlock Text="{Binding Title}" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource OledTextPrimaryBrush}" />
-                                    <TextBlock Text="{Binding Message}" FontSize="11.5" Foreground="{StaticResource OledTextSecondaryBrush}" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding Title}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource OledTextPrimaryBrush}" />
+                                    <TextBlock Text="{Binding Message}" FontSize="11.5" Foreground="{DynamicResource OledTextSecondaryBrush}" TextWrapping="Wrap" />
                                 </StackPanel>
                                 <Button Grid.Column="2"
                                         Classes="oled-icon-btn"
@@ -263,10 +264,10 @@
             </ItemsControl>
 
             <!-- OVERLAY 1: First-Launch Permission Notice -->
-            <Border IsVisible="{Binding ShowFirstLaunchNotice}" Background="#CC000000">
+            <Border IsVisible="{Binding ShowFirstLaunchNotice}" Background="{DynamicResource OledScrimBrush}">
                 <Border MaxWidth="480"
-                        Background="{StaticResource OledCardBrush}"
-                        BorderBrush="#404040"
+                        Background="{DynamicResource OledCardBrush}"
+                        BorderBrush="{DynamicResource OledStrongBorderBrush}"
                         BorderThickness="1"
                         CornerRadius="10"
                         Padding="26"
@@ -285,17 +286,17 @@
                                    FontSize="13"
                                    LineHeight="20"
                                    TextWrapping="Wrap"
-                                   Foreground="{StaticResource OledTextSecondaryBrush}" />
-                        <Border Background="#0A0A0A" BorderBrush="#262626" BorderThickness="1" CornerRadius="6" Padding="12">
-                            <TextBlock FontSize="12" Foreground="{StaticResource OledTextSecondaryBrush}" TextWrapping="Wrap">
+                                   Foreground="{DynamicResource OledTextSecondaryBrush}" />
+                        <Border Background="{DynamicResource OledInsetBrush}" BorderBrush="{DynamicResource OledBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="12">
+                            <TextBlock FontSize="12" Foreground="{DynamicResource OledTextSecondaryBrush}" TextWrapping="Wrap">
                                 <Run Text="Current session mode: " />
-                                <Run Text="{Binding PermissionBadgeText}" FontWeight="SemiBold" Foreground="#F5F5F5" />
+                                <Run Text="{Binding PermissionBadgeText}" FontWeight="SemiBold" Foreground="{DynamicResource OledTextPrimaryBrush}" />
                             </TextBlock>
                         </Border>
                         <CheckBox IsChecked="{Binding FirstLaunchDontShowAgain}"
                                   Content="Don't show this notice again"
                                   FontSize="12.5"
-                                  Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                  Foreground="{DynamicResource OledTextSecondaryBrush}" />
                         <Button Classes="oled-primary-btn"
                                 Content="Continue"
                                 IsDefault="True"
@@ -306,10 +307,10 @@
             </Border>
 
             <!-- OVERLAY 2: Save as Preset Dialog -->
-            <Border IsVisible="{Binding ShowSavePresetDialog}" Background="#CC000000">
+            <Border IsVisible="{Binding ShowSavePresetDialog}" Background="{DynamicResource OledScrimBrush}">
                 <Border MaxWidth="460"
-                        Background="{StaticResource OledCardBrush}"
-                        BorderBrush="#404040"
+                        Background="{DynamicResource OledCardBrush}"
+                        BorderBrush="{DynamicResource OledStrongBorderBrush}"
                         BorderThickness="1"
                         CornerRadius="10"
                         Padding="24"
@@ -318,11 +319,11 @@
                     <StackPanel Spacing="14">
                         <TextBlock Text="Save as Preset" FontSize="18" FontWeight="SemiBold" />
                         <StackPanel Spacing="6">
-                            <TextBlock Text="Preset Name" FontSize="12" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                            <TextBlock Text="Preset Name" FontSize="12" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                             <TextBox Classes="oled-input" Text="{Binding NewPresetNameInput}" PlaceholderText="e.g. EU Low Ping Only" />
                         </StackPanel>
                         <StackPanel Spacing="6">
-                            <TextBlock Text="Selection Mode" FontSize="12" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                            <TextBlock Text="Selection Mode" FontSize="12" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                             <RadioButton GroupName="PresetMode"
                                          IsChecked="{Binding SavePresetSelectionAsAllowed}"
                                          Content="Selected servers are ALLOWED (block all other servers)" />
@@ -330,8 +331,8 @@
                                          IsChecked="{Binding !SavePresetSelectionAsAllowed}"
                                          Content="Selected servers are BLOCKED (allow all other servers)" />
                         </StackPanel>
-                        <Border Background="#0A0A0A" BorderBrush="#262626" BorderThickness="1" CornerRadius="6" Padding="11">
-                            <TextBlock Text="{Binding SavePresetPreviewText}" FontSize="12" Foreground="{StaticResource OledTextPrimaryBrush}" />
+                        <Border Background="{DynamicResource OledInsetBrush}" BorderBrush="{DynamicResource OledBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="11">
+                            <TextBlock Text="{Binding SavePresetPreviewText}" FontSize="12" Foreground="{DynamicResource OledTextPrimaryBrush}" />
                         </Border>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
                             <Button Classes="oled-btn" Content="Cancel" IsCancel="True" Command="{Binding CancelSavePresetCommand}" />
@@ -343,21 +344,21 @@
             </Border>
 
             <!-- OVERLAY 3: Block-All Confirmation -->
-            <Border IsVisible="{Binding ShowBlockAllConfirmDialog}" Background="#CC000000">
+            <Border IsVisible="{Binding ShowBlockAllConfirmDialog}" Background="{DynamicResource OledScrimBrush}">
                 <Border MaxWidth="440"
-                        Background="{StaticResource OledCardBrush}"
-                        BorderBrush="{StaticResource SemanticAmberBorderBrush}"
+                        Background="{DynamicResource OledCardBrush}"
+                        BorderBrush="{DynamicResource SemanticAmberBorderBrush}"
                         BorderThickness="1"
                         CornerRadius="10"
                         Padding="24"
                         VerticalAlignment="Center"
                         HorizontalAlignment="Center">
                     <StackPanel Spacing="14">
-                        <TextBlock Text="Block all available servers?" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource SemanticAmberBrush}" />
+                        <TextBlock Text="Block all available servers?" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource SemanticAmberBrush}" />
                         <TextBlock Text="You are about to block every listed server for this game. Matchmaking may fail or time out while all relays are blocked."
                                    FontSize="12.5"
                                    TextWrapping="Wrap"
-                                   Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                   Foreground="{DynamicResource OledTextSecondaryBrush}" />
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
                             <Button Classes="oled-btn" Content="Cancel" IsCancel="True" Command="{Binding CancelBlockAllCommand}" />
                             <Button Classes="oled-danger-btn" Content="Block All Anyway" Command="{Binding ConfirmBlockAllCommand}" />
@@ -367,10 +368,10 @@
             </Border>
 
             <!-- OVERLAY 4: Rename Preset Dialog -->
-            <Border IsVisible="{Binding ShowRenamePresetDialog}" Background="#CC000000">
+            <Border IsVisible="{Binding ShowRenamePresetDialog}" Background="{DynamicResource OledScrimBrush}">
                 <Border MaxWidth="400"
-                        Background="{StaticResource OledCardBrush}"
-                        BorderBrush="#404040"
+                        Background="{DynamicResource OledCardBrush}"
+                        BorderBrush="{DynamicResource OledStrongBorderBrush}"
                         BorderThickness="1"
                         CornerRadius="10"
                         Padding="22"
@@ -388,10 +389,10 @@
             </Border>
 
             <!-- OVERLAY 5: Import / Export Preset JSON -->
-            <Border IsVisible="{Binding ShowPresetJsonDialog}" Background="#CC000000">
+            <Border IsVisible="{Binding ShowPresetJsonDialog}" Background="{DynamicResource OledScrimBrush}">
                 <Border Width="540"
-                        Background="{StaticResource OledCardBrush}"
-                        BorderBrush="#404040"
+                        Background="{DynamicResource OledCardBrush}"
+                        BorderBrush="{DynamicResource OledStrongBorderBrush}"
                         BorderThickness="1"
                         CornerRadius="10"
                         Padding="22"
@@ -399,7 +400,7 @@
                         HorizontalAlignment="Center">
                     <StackPanel Spacing="12">
                         <TextBlock Text="Preset JSON Import / Export" FontSize="17" FontWeight="SemiBold" />
-                        <TextBlock Text="{Binding PresetJsonFeedback}" FontSize="12" Foreground="{StaticResource OledTextSecondaryBrush}" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding PresetJsonFeedback}" FontSize="12" Foreground="{DynamicResource OledTextSecondaryBrush}" TextWrapping="Wrap" />
                         <TextBox Classes="oled-input"
                                  Text="{Binding PresetJsonPayload}"
                                  AcceptsReturn="True"
@@ -418,10 +419,10 @@
             </Border>
 
             <!-- OVERLAY 6: Exit Warning Dialog -->
-            <Border IsVisible="{Binding ShowExitWarningDialog}" Background="#CC000000">
+            <Border IsVisible="{Binding ShowExitWarningDialog}" Background="{DynamicResource OledScrimBrush}">
                 <Border MaxWidth="460"
-                        Background="{StaticResource OledCardBrush}"
-                        BorderBrush="#404040"
+                        Background="{DynamicResource OledCardBrush}"
+                        BorderBrush="{DynamicResource OledStrongBorderBrush}"
                         BorderThickness="1"
                         CornerRadius="10"
                         Padding="24"
@@ -432,11 +433,11 @@
                         <TextBlock Text="{Binding ExitWarningBlockedCount, StringFormat='Would you like to unblock them before closing ServerPicker+? ({0} active ServerPicker+-owned rule(s))'}"
                                    FontSize="13"
                                    TextWrapping="Wrap"
-                                   Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                   Foreground="{DynamicResource OledTextSecondaryBrush}" />
                         <CheckBox IsChecked="{Binding ExitWarningDoNotShowAgain}"
                                   Content="Do not show this message again"
                                   FontSize="12"
-                                  Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                  Foreground="{DynamicResource OledTextSecondaryBrush}" />
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
                             <Button Classes="oled-btn" Content="Cancel" IsCancel="True" Command="{Binding CancelExitCommand}" />
                             <Button Classes="oled-btn" Content="Keep Blocks and Exit" Command="{Binding ExitKeepBlocksAndExitCommand}" />
@@ -447,18 +448,18 @@
             </Border>
 
             <!-- OVERLAY 7: Cleanup Failure Recovery Dialog -->
-            <Border IsVisible="{Binding ShowCleanupFailureDialog}" Background="#CC000000">
+            <Border IsVisible="{Binding ShowCleanupFailureDialog}" Background="{DynamicResource OledScrimBrush}">
                 <Border MaxWidth="460"
-                        Background="{StaticResource OledCardBrush}"
-                        BorderBrush="{StaticResource SemanticRedBorderBrush}"
+                        Background="{DynamicResource OledCardBrush}"
+                        BorderBrush="{DynamicResource SemanticRedBorderBrush}"
                         BorderThickness="1"
                         CornerRadius="10"
                         Padding="24"
                         VerticalAlignment="Center"
                         HorizontalAlignment="Center">
                     <StackPanel Spacing="14">
-                        <TextBlock Text="Firewall Cleanup Failed" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource SemanticRedBrush}" />
-                        <TextBlock Text="{Binding CleanupFailureMessage}" FontSize="12.5" TextWrapping="Wrap" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                        <TextBlock Text="Firewall Cleanup Failed" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource SemanticRedBrush}" />
+                        <TextBlock Text="{Binding CleanupFailureMessage}" FontSize="12.5" TextWrapping="Wrap" Foreground="{DynamicResource OledTextSecondaryBrush}" />
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
                             <Button Classes="oled-btn" Content="Cancel" IsCancel="True" Command="{Binding DismissCleanupFailureDialogCommand}" />
                             <Button Classes="oled-btn" Content="Exit With Remaining Rules" Command="{Binding ForceExitWithRemainingRulesCommand}" />
@@ -469,21 +470,21 @@
             </Border>
 
             <!-- OVERLAY 8: Windows Full Network Reset Confirmation -->
-            <Border IsVisible="{Binding ShowNetworkResetConfirmDialog}" Background="#CC000000">
+            <Border IsVisible="{Binding ShowNetworkResetConfirmDialog}" Background="{DynamicResource OledScrimBrush}">
                 <Border MaxWidth="480"
-                        Background="{StaticResource OledCardBrush}"
-                        BorderBrush="{StaticResource SemanticAmberBorderBrush}"
+                        Background="{DynamicResource OledCardBrush}"
+                        BorderBrush="{DynamicResource SemanticAmberBorderBrush}"
                         BorderThickness="1"
                         CornerRadius="10"
                         Padding="24"
                         VerticalAlignment="Center"
                         HorizontalAlignment="Center">
                     <StackPanel Spacing="14">
-                        <TextBlock Text="Open Official Windows Network Reset?" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource SemanticAmberBrush}" />
+                        <TextBlock Text="Open Official Windows Network Reset?" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource SemanticAmberBrush}" />
                         <TextBlock Text="A full operating-system network reset can cause temporary internet disconnection, require a PC restart, and reset VPN clients, virtual adapters, and custom adapter settings. ServerPicker+ will open the official Windows settings page where you control the final action."
                                    FontSize="12.5"
                                    TextWrapping="Wrap"
-                                   Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                   Foreground="{DynamicResource OledTextSecondaryBrush}" />
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
                             <Button Classes="oled-btn" Content="Cancel" IsCancel="True" Command="{Binding CancelFullNetworkResetCommand}" />
                             <Button Classes="oled-danger-btn" Content="Open Windows Network Reset" Command="{Binding ConfirmFullNetworkResetCommand}" />
@@ -493,10 +494,10 @@
             </Border>
 
             <!-- OVERLAY 9: Application Reset Confirmation -->
-            <Border IsVisible="{Binding ShowAppResetConfirmDialog}" Background="#CC000000">
+            <Border IsVisible="{Binding ShowAppResetConfirmDialog}" Background="{DynamicResource OledScrimBrush}">
                 <Border MaxWidth="460"
-                        Background="{StaticResource OledCardBrush}"
-                        BorderBrush="{StaticResource SemanticRedBorderBrush}"
+                        Background="{DynamicResource OledCardBrush}"
+                        BorderBrush="{DynamicResource SemanticRedBorderBrush}"
                         BorderThickness="1"
                         CornerRadius="10"
                         Padding="24"
@@ -507,7 +508,7 @@
                         <TextBlock Text="ServerPicker+ will back up your configuration, remove only verified application-owned firewall rules, and reset the selected categories. Unrelated system firewall rules and VPN policies will remain untouched."
                                    FontSize="12.5"
                                    TextWrapping="Wrap"
-                                   Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                   Foreground="{DynamicResource OledTextSecondaryBrush}" />
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
                             <Button Classes="oled-btn" Content="Cancel" IsCancel="True" Command="{Binding CancelAppResetCommand}" />
                             <Button Classes="oled-danger-btn" Content="Execute Reset" Command="{Binding ConfirmAppResetCommand}" />
@@ -517,21 +518,21 @@
             </Border>
 
             <!-- OVERLAY 10: Unsaved Preset Changes Confirmation -->
-            <Border IsVisible="{Binding ShowUnsavedPresetDialog}" Background="#CC000000">
+            <Border IsVisible="{Binding ShowUnsavedPresetDialog}" Background="{DynamicResource OledScrimBrush}">
                 <Border MaxWidth="460"
-                        Background="{StaticResource OledCardBrush}"
-                        BorderBrush="{StaticResource SemanticAmberBorderBrush}"
+                        Background="{DynamicResource OledCardBrush}"
+                        BorderBrush="{DynamicResource SemanticAmberBorderBrush}"
                         BorderThickness="1"
                         CornerRadius="10"
                         Padding="24"
                         VerticalAlignment="Center"
                         HorizontalAlignment="Center">
                     <StackPanel Spacing="14">
-                        <TextBlock Text="Unsaved Preset Changes" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource SemanticAmberBrush}" />
+                        <TextBlock Text="Unsaved Preset Changes" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource SemanticAmberBrush}" />
                         <TextBlock Text="{Binding UnsavedPresetPromptText}"
                                    FontSize="12.5"
                                    TextWrapping="Wrap"
-                                   Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                   Foreground="{DynamicResource OledTextSecondaryBrush}" />
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
                             <Button Classes="oled-btn" Content="Cancel" IsCancel="True" Command="{Binding CancelUnsavedPresetDialogCommand}" />
                             <Button Classes="oled-btn" Content="Discard Changes" Command="{Binding DiscardAndProceedUnsavedPresetCommand}" />
