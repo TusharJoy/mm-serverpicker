@@ -27,7 +27,7 @@ namespace ServerPickerX.Tests.Services.SystemFirewalls
                     var lines = new List<string>();
                     foreach (string rule in AnchorRules.Split('\n', StringSplitOptions.RemoveEmptyEntries))
                     {
-                        Match m = Regex.Match(rule, @"from (?<s>\{ [^}]+ \}|any) to (?<d>\{ [^}]+ \}|any) label ""(?<l>[^""]+)""");
+                        System.Text.RegularExpressions.Match m = Regex.Match(rule, @"from (?<s>\{ [^}]+ \}|any) to (?<d>\{ [^}]+ \}|any) label ""(?<l>[^""]+)""");
                         string list = m.Groups["s"].Value == "any" ? m.Groups["d"].Value : m.Groups["s"].Value;
                         foreach (string ip in list.Trim('{', '}', ' ').Split(',', StringSplitOptions.TrimEntries))
                         {
@@ -46,7 +46,7 @@ namespace ServerPickerX.Tests.Services.SystemFirewalls
                 }
                 else
                 {
-                    Match f = Regex.Match(script, @"-f '(?<path>[^']+)'");
+                    System.Text.RegularExpressions.Match f = Regex.Match(script, @"-f '(?<path>[^']+)'");
                     AnchorRules = File.ReadAllText(f.Groups["path"].Value);
                 }
                 return Task.FromResult((0, string.Empty, string.Empty));
