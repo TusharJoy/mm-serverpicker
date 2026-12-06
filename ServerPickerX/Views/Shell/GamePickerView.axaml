@@ -1,0 +1,228 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:controls="clr-namespace:ServerPickerX.Controls"
+             xmlns:models="clr-namespace:ServerPickerX.Models"
+             xmlns:vm="clr-namespace:ServerPickerX.ViewModels"
+             mc:Ignorable="d"
+             x:Class="ServerPickerX.Views.Shell.GamePickerView"
+             x:DataType="vm:MainShellViewModel"
+             SizeChanged="OnRootSizeChanged">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <Grid MinHeight="600">
+            <StackPanel Margin="36,24,36,28"
+                        Spacing="22"
+                        MaxWidth="1120"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center">
+                <!-- Hero Header -->
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Choose your game."
+                               FontSize="28"
+                               FontWeight="SemiBold"
+                               LetterSpacing="-0.6"
+                               Foreground="{StaticResource OledTextPrimaryBrush}" />
+                    <TextBlock Text="Your game. Your servers. Your choice."
+                               FontSize="13.5"
+                               Foreground="{StaticResource OledTextSecondaryBrush}" />
+                </StackPanel>
+
+                <!-- Primary 4 Game Cards -->
+                <ItemsControl ItemsSource="{Binding PrimaryGames}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid x:Name="PrimaryGamesGrid" Columns="4" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="models:GameCardModel">
+                            <Button Margin="7"
+                                    Padding="0"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch"
+                                    Cursor="Hand"
+                                    AutomationProperties.Name="{Binding DisplayName}"
+                                    Command="{Binding $parent[UserControl].((vm:MainShellViewModel)DataContext).SelectGameCommand}"
+                                    CommandParameter="{Binding}">
+                                <controls:SpotlightBorder
+                                    CornerRadius="10"
+                                    BorderThicknessValue="1"
+                                    IsSelected="{Binding IsCurrentGame}"
+                                    IsGlowEnabled="{Binding $parent[UserControl].((vm:MainShellViewModel)DataContext).GlowEffectsEnabled}"
+                                    GlowIntensity="{Binding $parent[UserControl].((vm:MainShellViewModel)DataContext).GlowIntensity}"
+                                    AnimationsEnabled="{Binding $parent[UserControl].((vm:MainShellViewModel)DataContext).AnimationsEnabled}"
+                                    ReducedMotion="{Binding $parent[UserControl].((vm:MainShellViewModel)DataContext).ReducedMotion}"
+                                    SpotlightRadius="130"
+                                    Padding="20,22">
+                                    <Grid RowDefinitions="20,Auto,*,Auto" MinHeight="210">
+                                        <!-- Top Row: Subtle Active Badge Only When Selected -->
+                                        <Border Grid.Row="0"
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Center"
+                                                IsVisible="{Binding IsCurrentGame}"
+                                                Background="#1F1F1F"
+                                                BorderBrush="#404040"
+                                                BorderThickness="1"
+                                                CornerRadius="999"
+                                                Padding="8,2">
+                                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                                <Ellipse Width="6" Height="6" Fill="{Binding AccentBrush}" VerticalAlignment="Center" />
+                                                <TextBlock Text="Active"
+                                                           FontSize="10.5"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="{StaticResource OledTextPrimaryBrush}" />
+                                            </StackPanel>
+                                        </Border>
+
+                                        <!-- Centered 88px Game Icon (Clean Rounded Clip Prevents White Corner Artifacts) -->
+                                        <Border Grid.Row="1"
+                                                Width="88"
+                                                Height="88"
+                                                Margin="0,12,0,18"
+                                                CornerRadius="{Binding IconCornerRadius}"
+                                                ClipToBounds="True"
+                                                HorizontalAlignment="Center">
+                                            <Panel>
+                                                <Image Source="{Binding IconBitmap}"
+                                                       IsVisible="{Binding IsAssetAvailable}"
+                                                       Margin="{Binding IconImageMargin}"
+                                                       Stretch="Uniform"
+                                                       RenderOptions.BitmapInterpolationMode="HighQuality"
+                                                       HorizontalAlignment="Stretch"
+                                                       VerticalAlignment="Stretch" />
+                                                <TextBlock Text="{Binding DisplayName}"
+                                                           IsVisible="{Binding !IsAssetAvailable}"
+                                                           FontSize="11"
+                                                           Foreground="{StaticResource OledTextMutedBrush}"
+                                                           TextAlignment="Center"
+                                                           VerticalAlignment="Center"
+                                                           HorizontalAlignment="Center" />
+                                            </Panel>
+                                        </Border>
+
+                                        <!-- Game Title & Subtitle -->
+                                        <StackPanel Grid.Row="2" Spacing="4" HorizontalAlignment="Center">
+                                            <TextBlock Text="{Binding DisplayName}"
+                                                       FontSize="15.5"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{StaticResource OledTextPrimaryBrush}"
+                                                       HorizontalAlignment="Center"
+                                                       TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding Subtitle}"
+                                                       FontSize="11.5"
+                                                       Foreground="{StaticResource OledTextSecondaryBrush}"
+                                                       HorizontalAlignment="Center"
+                                                       TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+
+                                        <!-- Interactive Action Hint -->
+                                        <TextBlock Grid.Row="3"
+                                                   Margin="0,14,0,0"
+                                                   Text="Open Servers →"
+                                                   FontSize="11.5"
+                                                   FontWeight="Medium"
+                                                   Foreground="{StaticResource OledTextSecondaryBrush}"
+                                                   HorizontalAlignment="Center" />
+                                    </Grid>
+                                </controls:SpotlightBorder>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- Alternative Configurations (CS2 Perfect World) -->
+                <StackPanel Spacing="10">
+                    <TextBlock Text="ALTERNATIVE CONFIGURATIONS"
+                               FontSize="11"
+                               FontWeight="SemiBold"
+                               LetterSpacing="0.8"
+                               Foreground="{StaticResource OledTextMutedBrush}" />
+
+                    <ItemsControl ItemsSource="{Binding AlternativeGames}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="models:GameCardModel">
+                                <Button Padding="0"
+                                        Margin="0,0,0,6"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Stretch"
+                                        Cursor="Hand"
+                                        AutomationProperties.Name="{Binding DisplayName}"
+                                        Command="{Binding $parent[UserControl].((vm:MainShellViewModel)DataContext).SelectGameCommand}"
+                                        CommandParameter="{Binding}">
+                                    <controls:SpotlightBorder
+                                        CornerRadius="8"
+                                        BorderThicknessValue="1"
+                                        IsSelected="{Binding IsCurrentGame}"
+                                        IsGlowEnabled="{Binding $parent[UserControl].((vm:MainShellViewModel)DataContext).GlowEffectsEnabled}"
+                                        GlowIntensity="{Binding $parent[UserControl].((vm:MainShellViewModel)DataContext).GlowIntensity}"
+                                        AnimationsEnabled="{Binding $parent[UserControl].((vm:MainShellViewModel)DataContext).AnimationsEnabled}"
+                                        ReducedMotion="{Binding $parent[UserControl].((vm:MainShellViewModel)DataContext).ReducedMotion}"
+                                        SpotlightRadius="110"
+                                        Padding="16,12">
+                                        <Grid ColumnDefinitions="Auto,*,Auto">
+                                            <Border Grid.Column="0"
+                                                    Width="38" Height="38"
+                                                    CornerRadius="{Binding IconCornerRadius}"
+                                                    ClipToBounds="True">
+                                                <Image Source="{Binding IconBitmap}"
+                                                       Margin="{Binding IconImageMargin}"
+                                                       Stretch="Uniform"
+                                                       RenderOptions.BitmapInterpolationMode="HighQuality" />
+                                            </Border>
+                                            <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center" Spacing="2">
+                                                <TextBlock Text="{Binding DisplayName}"
+                                                           FontSize="13.5"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="{StaticResource OledTextPrimaryBrush}" />
+                                                <TextBlock Text="{Binding Subtitle}"
+                                                           FontSize="11.5"
+                                                           Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="2"
+                                                       Text="Select →"
+                                                       VerticalAlignment="Center"
+                                                       FontSize="12"
+                                                       Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                        </Grid>
+                                    </controls:SpotlightBorder>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <!-- Quick Startup Preference & Footer Actions -->
+                <Border Background="{StaticResource OledShellBrush}"
+                        BorderBrush="{StaticResource OledBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="16,11">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <CheckBox Grid.Column="0"
+                                  IsChecked="{Binding RememberLastGame}"
+                                  VerticalAlignment="Center"
+                                  Foreground="{StaticResource OledTextSecondaryBrush}"
+                                  FontSize="12.5"
+                                  Content="Remember last selected game on startup" />
+                        <Button Grid.Column="1"
+                                Classes="oled-btn"
+                                Command="{Binding NavigateToSectionCommand}"
+                                CommandParameter="{x:Static vm:ShellSection.Settings}">
+                            <StackPanel Orientation="Horizontal" Spacing="7">
+                                <PathIcon Data="{StaticResource IconActivity}" Width="13" Height="13" Foreground="{StaticResource OledTextSecondaryBrush}" />
+                                <TextBlock Text="Network Diagnostics" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

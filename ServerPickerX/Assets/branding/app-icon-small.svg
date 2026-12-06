@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <!-- Optically simplified, heavier strokes for 16px-32px Explorer/ICO legibility -->
+  <rect x="32" y="32" width="960" height="960" rx="224" fill="#080808" stroke="#3A3A3A" stroke-width="24" />
+  <rect x="216" y="236" width="592" height="208" rx="52" stroke="#FFFFFF" stroke-width="68" />
+  <circle cx="316" cy="340" r="34" fill="#FFFFFF" />
+  <path d="M808 608 V556 A52 52 0 0 0 756 504 H268 A52 52 0 0 0 216 556 V660 A52 52 0 0 0 268 712 H524" stroke="#FFFFFF" stroke-width="68" stroke-linecap="round" />
+  <circle cx="316" cy="608" r="34" fill="#FFFFFF" />
+  <path d="M714 584 V834 M589 709 H839" stroke="#FFFFFF" stroke-width="76" stroke-linecap="round" />
+</svg>

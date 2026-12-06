@@ -1,0 +1,226 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:controls="clr-namespace:ServerPickerX.Controls"
+             xmlns:models="clr-namespace:ServerPickerX.Models"
+             xmlns:vm="clr-namespace:ServerPickerX.ViewModels"
+             mc:Ignorable="d"
+             x:Class="ServerPickerX.Views.Shell.PresetsView"
+             x:DataType="vm:MainShellViewModel">
+    <Grid RowDefinitions="Auto,*">
+        <!-- Header -->
+        <Border Grid.Row="0"
+                Background="{StaticResource OledShellBrush}"
+                BorderBrush="{StaticResource OledBorderBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="20,14">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Grid.Column="0" Spacing="3">
+                    <TextBlock Text="Presets"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource OledTextPrimaryBrush}" />
+                    <TextBlock FontSize="12" Foreground="{StaticResource OledTextSecondaryBrush}">
+                        <Run Text="Saved server configurations for " />
+                        <Run Text="{Binding ActiveGameDisplayName}" FontWeight="SemiBold" Foreground="#F5F5F5" />
+                    </TextBlock>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <Button Classes="oled-btn" Content="Import JSON" Command="{Binding OpenImportPresetsDialogCommand}" />
+                    <Button Classes="oled-btn" Content="Export JSON" Command="{Binding OpenExportPresetsDialogCommand}" />
+                    <Button Classes="oled-primary-btn" Content="New Preset from Selection" Command="{Binding OpenSavePresetDialogCommand}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Two-pane Presets Explorer & Editor -->
+        <Grid Grid.Row="1" ColumnDefinitions="330,*">
+            <!-- Left Preset List -->
+            <Border Grid.Column="0"
+                    Background="{StaticResource OledShellBrush}"
+                    BorderBrush="{StaticResource OledBorderBrush}"
+                    BorderThickness="0,0,1,0"
+                    Padding="14">
+                <Grid RowDefinitions="Auto,*">
+                    <TextBox Grid.Row="0"
+                             Classes="oled-input"
+                             Text="{Binding PresetSearchText}"
+                             PlaceholderText="Search presets..."
+                             Margin="0,0,0,10" />
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <ListBox ItemsSource="{Binding FilteredPresets}"
+                                 SelectedItem="{Binding SelectedPresetItem}"
+                                 Background="Transparent"
+                                 BorderThickness="0">
+                            <ListBox.Styles>
+                                <Style Selector="ListBoxItem">
+                                    <Setter Property="Padding" Value="0" />
+                                    <Setter Property="Margin" Value="0,0,0,6" />
+                                    <Setter Property="Background" Value="Transparent" />
+                                </Style>
+                                <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+                                    <Setter Property="Background" Value="Transparent" />
+                                </Style>
+                                <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter">
+                                    <Setter Property="Background" Value="Transparent" />
+                                </Style>
+                            </ListBox.Styles>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate x:DataType="models:PresetModel">
+                                    <controls:SpotlightBorder
+                                        CornerRadius="8"
+                                        BorderThicknessValue="1"
+                                        IsSelected="{Binding $parent[ListBoxItem].IsSelected}"
+                                        IsGlowEnabled="{Binding $parent[UserControl].((vm:MainShellViewModel)DataContext).GlowEffectsEnabled}"
+                                        GlowIntensity="{Binding $parent[UserControl].((vm:MainShellViewModel)DataContext).GlowIntensity}"
+                                        AnimationsEnabled="{Binding $parent[UserControl].((vm:MainShellViewModel)DataContext).AnimationsEnabled}"
+                                        ReducedMotion="{Binding $parent[UserControl].((vm:MainShellViewModel)DataContext).ReducedMotion}"
+                                        Padding="12,10">
+                                        <StackPanel Spacing="4">
+                                            <TextBlock Text="{Binding Name}"
+                                                       FontSize="13.5"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{StaticResource OledTextPrimaryBrush}"
+                                                       TextTrimming="CharacterEllipsis" />
+                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                <TextBlock FontSize="11" Foreground="{StaticResource OledTextSecondaryBrush}">
+                                                    <Run Text="{Binding BlockedServerKeys.Count}" />
+                                                    <Run Text=" blocked" />
+                                                </TextBlock>
+                                                <TextBlock Text="·" FontSize="11" Foreground="{StaticResource OledTextMutedBrush}" />
+                                                <TextBlock FontSize="11"
+                                                           Text="Clustered"
+                                                           IsVisible="{Binding IsClustered}"
+                                                           Foreground="{StaticResource OledTextMutedBrush}" />
+                                                <TextBlock FontSize="11"
+                                                           Text="Individual"
+                                                           IsVisible="{Binding !IsClustered}"
+                                                           Foreground="{StaticResource OledTextMutedBrush}" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </controls:SpotlightBorder>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+
+            <!-- Right Inspector -->
+            <Border Grid.Column="1" Background="{StaticResource OledCanvasBrush}" Padding="20">
+                <Panel>
+                <StackPanel IsVisible="{Binding !HasSelectedPreset}"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Center"
+                            Spacing="8">
+                    <TextBlock Text="Select or create a preset"
+                               FontSize="15"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource OledTextPrimaryBrush}"
+                               HorizontalAlignment="Center" />
+                    <TextBlock Text="Choose servers on the Servers tab and click Save as Preset, or select a preset on the left."
+                               FontSize="12.5"
+                               Foreground="{StaticResource OledTextMutedBrush}"
+                               HorizontalAlignment="Center" />
+                </StackPanel>
+
+                <Grid IsVisible="{Binding HasSelectedPreset}" RowDefinitions="Auto,*,Auto">
+                    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,14">
+                        <StackPanel Grid.Column="0" Spacing="3" Margin="0,0,14,0">
+                            <TextBlock Text="{Binding SelectedPresetItem.Name}"
+                                       FontSize="17"
+                                       FontWeight="SemiBold"
+                                       TextTrimming="CharacterEllipsis"
+                                       Foreground="{StaticResource OledTextPrimaryBrush}" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock FontSize="11.5"
+                                           TextTrimming="CharacterEllipsis"
+                                           Foreground="{StaticResource OledTextSecondaryBrush}"
+                                           VerticalAlignment="Center">
+                                    <Run Text="Modified " />
+                                    <Run Text="{Binding SelectedPresetItem.LastModifiedUtc, StringFormat='{}{0:yyyy-MM-dd HH:mm} UTC'}" />
+                                </TextBlock>
+                                <Border IsVisible="{Binding HasUnsavedPresetEdits}"
+                                        Background="#1AFBBF24"
+                                        BorderBrush="#55FBBF24"
+                                        BorderThickness="1"
+                                        CornerRadius="999"
+                                        Padding="8,1"
+                                        VerticalAlignment="Center">
+                                    <TextBlock Text="Unsaved changes"
+                                               FontSize="10.5"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource SemanticAmberBrush}" />
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                            <Button Classes="oled-primary-btn" Content="Apply Preset" Command="{Binding ApplySelectedPresetCommand}" />
+                            <Button Classes="oled-btn" Content="Rename" Command="{Binding OpenRenamePresetDialogCommand}" />
+                            <Button Classes="oled-btn" Content="Duplicate" Command="{Binding DuplicateSelectedPresetCommand}" />
+                            <Button Classes="oled-danger-btn" Content="Delete" Command="{Binding DeleteSelectedPresetCommand}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Border Grid.Row="1"
+                            Background="{StaticResource OledCardBrush}"
+                            BorderBrush="{StaticResource OledBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Padding="12">
+                        <Grid RowDefinitions="Auto,*">
+                            <TextBlock Grid.Row="0"
+                                       Text="Check servers that should be BLOCKED when this preset is applied:"
+                                       FontSize="12"
+                                       Foreground="{StaticResource OledTextSecondaryBrush}"
+                                       Margin="0,0,0,10" />
+                            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                                <ItemsControl ItemsSource="{Binding EditingPresetServers}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="models:PresetServerModel">
+                                            <Border Background="#141414"
+                                                    BorderBrush="#222222"
+                                                    BorderThickness="1"
+                                                    CornerRadius="6"
+                                                    Margin="0,0,0,5"
+                                                    Padding="10,7">
+                                                <Grid ColumnDefinitions="Auto,*,Auto">
+                                                    <CheckBox Grid.Column="0"
+                                                              IsChecked="{Binding IsBlocked}"
+                                                              Margin="0,0,10,0" />
+                                                    <TextBlock Grid.Column="1"
+                                                               Text="{Binding Description}"
+                                                               VerticalAlignment="Center"
+                                                               FontSize="12.5"
+                                                               Foreground="{StaticResource OledTextPrimaryBrush}" />
+                                                    <TextBlock Grid.Column="2"
+                                                               Text="{Binding Name}"
+                                                               VerticalAlignment="Center"
+                                                               FontSize="11"
+                                                               Foreground="{StaticResource OledTextMutedBrush}" />
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </Grid>
+                    </Border>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0" Spacing="8">
+                        <Button Classes="oled-btn"
+                                Content="Revert Changes"
+                                IsVisible="{Binding HasUnsavedPresetEdits}"
+                                Command="{Binding RevertPresetServerEditsCommand}" />
+                        <Button Classes="oled-primary-btn"
+                                Content="Save Server Changes"
+                                Command="{Binding SavePresetServerEditsCommand}" />
+                    </StackPanel>
+                </Grid>
+                </Panel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

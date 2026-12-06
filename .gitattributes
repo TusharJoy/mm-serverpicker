@@ -1,0 +1,30 @@
+# Repository line-ending and binary policy
+* text=auto
+
+# Keep shell scripts strictly LF for Linux compatibility
+*.sh text eol=lf
+
+# Source and text formats
+*.cs text diff=csharp
+*.axaml text
+*.csproj text
+*.slnx text
+*.json text
+*.md text
+*.svg text
+*.yml text
+*.yaml text
+*.manifest text
+
+# Binary assets and packages
+*.png binary
+*.ico binary
+*.jpg binary
+*.gif binary
+*.webp binary
+*.dll binary
+*.exe binary
+*.so binary
+*.zip binary
+*.gz binary
+*.tar binary

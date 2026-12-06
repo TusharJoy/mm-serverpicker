@@ -1,0 +1,47 @@
+## Streamlined .gitignore for .NET / Avalonia ServerPicker+
+
+.vs/
+.vscode/
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# .NET Core / NuGet / Test outputs
+project.lock.json
+project.fragment.lock.json
+artifacts/
+dist/
+*.nupkg
+*.snupkg
+*.binlog
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.VisualState.xml
+TestResult.xml
+nunit-*.xml
+CodeCoverage/
+
+# Local user configs, presets, logs, and temp files (never commit personal data)
+settings.json
+*.log
+server_picker_plus_log.txt
+server_picker_x_log.txt
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+ServerPickerX/ServerPickerX.csproj.Backup.tmp
+.aider*

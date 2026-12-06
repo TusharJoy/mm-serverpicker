@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=ServerPicker+
+GenericName=Game Server Firewall Manager
+Comment=Manage game server relay access using application-owned firewall rules
+Exec=ServerPickerPlus
+Icon=serverpicker-plus
+Terminal=false
+Categories=Game;Network;Utility;
+Keywords=CS2;Deadlock;Marathon;The Finals;Server;Firewall;Ping;
+StartupWMClass=ServerPickerPlus

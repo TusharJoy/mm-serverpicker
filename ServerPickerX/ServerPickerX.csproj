@@ -1,0 +1,64 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <!-- Ensures all required .NET files are bundled -->
+        <SelfContained>true</SelfContained>
+        <!-- Bundles everything into a single executable file -->
+        <PublishSingleFile>true</PublishSingleFile>
+        <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+        <!-- Unnecessary assemblies or unused code are trimmed to reduce build size -->
+        <PublishTrimmed>true</PublishTrimmed>
+        <!-- Required for Windows firewall COM interop -->
+        <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+        <!-- Partial trim mode preserves XAML/locale dictionaries cleanly -->
+        <TrimMode>partial</TrimMode>
+        <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ApplicationManifest>app.manifest</ApplicationManifest>
+        <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+        <AssemblyName>ServerPickerPlus</AssemblyName>
+        <RootNamespace>ServerPickerX</RootNamespace>
+        <Product>ServerPicker+</Product>
+        <Title>ServerPicker+</Title>
+        <Description>Minimalist OLED server relay manager for CS2, Deadlock, Marathon, and THE FINALS. Modified fork of Server Picker X.</Description>
+        <Authors>fahim-dskun; FN-FAL113 (Original Server Picker X)</Authors>
+        <Copyright>Copyright (C) FN-FAL113; Modified by fahim-dskun (GPL-3.0)</Copyright>
+        <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
+        <PackageProjectUrl>https://github.com/fahim-dskun/serverpicker-plus</PackageProjectUrl>
+        <RepositoryUrl>https://github.com/fahim-dskun/serverpicker-plus</RepositoryUrl>
+        <ApplicationIcon>Assets\branding\app-icon.ico</ApplicationIcon>
+        <Version>1.0.0-beta.1</Version>
+        <InformationalVersion>1.0.0-beta.1</InformationalVersion>
+        <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+        <FileVersion>1.0.0.0</FileVersion>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="ServerPickerX.Tests" />
+        <AvaloniaResource Include="Assets\**" Exclude="Assets\branding\**\*.svg;Assets\branding\linux\**;Assets\branding\app-icon.png;Assets\branding\tray-dark-16.png;Assets\branding\tray-dark-20.png;Assets\branding\tray-dark-24.png;Assets\branding\tray-dark-32.png;Assets\branding\tray-light-16.png;Assets\branding\tray-light-20.png;Assets\branding\tray-light-24.png;Assets\branding\tray-light-32.png" />
+        <AvaloniaResource Include="Themes\**" />
+        <AvaloniaResource Include="Locales\**" />
+        <EmbeddedResource Include="ServerDefinitions.json" />
+        <Content Include="ServerDefinitions.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Reference Include="Interop.NetFwTypeLib">
+            <HintPath>libs\Interop.NetFwTypeLib.dll</HintPath>
+            <EmbedInteropTypes>true</EmbedInteropTypes>
+        </Reference>
+        <PackageReference Include="Avalonia" Version="12.0.4" />
+        <PackageReference Include="Avalonia.Desktop" Version="12.0.4" />
+        <PackageReference Include="Avalonia.Themes.Fluent" Version="12.0.4" />
+        <PackageReference Include="Avalonia.Fonts.Inter" Version="12.0.4" />
+        <!-- Remove AvaloniaUI.DiagnosticsSupport from Release builds -->
+        <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.2" Condition="'$(Configuration)' == 'Debug'" />
+        <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+        <PackageReference Include="MessageBox.Avalonia" Version="12.0.0" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.9" />
+    </ItemGroup>
+</Project>
